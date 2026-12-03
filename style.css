@@ -1,0 +1,95 @@
+:root {
+  color-scheme: dark;
+  --black: #0b0b0c;
+  --ivory: #f1e4c8;
+  --brass: #a98963;
+  --serif: "Playfair Display", Georgia, serif;
+  --mono: "DM Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--black); color: var(--ivory); }
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 1px solid var(--ivory); outline-offset: .5rem; }
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  background: var(--black);
+  font: .85rem var(--mono);
+  letter-spacing: .2em;
+}
+.loader[hidden] { display: none; }
+progress { width: 7rem; height: 2px; accent-color: var(--brass); }
+.tour { position: relative; }
+.chapter, .stage { height: 100vh; height: 100svh; }
+.stage { position: sticky; top: 0; overflow: hidden; isolation: isolate; margin-bottom: -100vh; margin-bottom: -100svh; }
+.stage { background: center / cover no-repeat url("media/living-night.jpg"); }
+canvas { opacity: 0; }
+canvas[data-ready] { opacity: 1; }
+canvas, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shade { background: linear-gradient(0deg, #0b0b0caa, transparent 48%, #0b0b0c35); pointer-events: none; }
+.hero, .finale {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+.hero { gap: .75rem; }
+.finale { opacity: 0; gap: .85rem; }
+.eyebrow, .enter, .works-list, .contact a, .caption {
+  font: .75rem var(--mono);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+h1, h2 { font-family: var(--serif); line-height: .96; letter-spacing: -.05em; }
+h1 { font-size: clamp(3.4rem, 11vw, 11rem); }
+.finale h2, .contact h2 { font-size: clamp(4rem, 14vw, 13rem); }
+.finale > p:last-child { font: clamp(.85rem, 2vw, 1.1rem) var(--mono); }
+.enter {
+  position: absolute;
+  bottom: 8%;
+  display: grid;
+  gap: .7rem;
+  padding: .8rem;
+  pointer-events: auto;
+  text-decoration: none;
+}
+.caption { position: absolute; left: 8%; bottom: 15%; max-width: min(80%, 32rem); opacity: 0; }
+.caption::before { content: ""; display: block; width: 4rem; height: 1px; margin-bottom: 1rem; background: var(--brass); }
+.caption p + p { margin-top: .5rem; }
+.caption time { color: var(--brass); }
+.works, .contact { width: min(100%, 90rem); margin: auto; padding: clamp(4rem, 12vw, 12rem) 8%; }
+.works h2 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 2.5rem; }
+.works-list { list-style: none; padding: 0; }
+.works-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1rem; padding: 1.3rem 0; border-top: 1px solid #a9896366; }
+.works-list p { grid-column: 1 / -1; text-transform: none; letter-spacing: .06em; }
+.works-list time { color: var(--brass); }
+.contact { display: grid; align-content: center; justify-items: center; gap: 2rem; min-height: 85svh; text-align: center; }
+.contact a { color: var(--brass); padding: 1rem 1.25rem; border: 1px solid currentColor; text-decoration: none; }
+.contact a:hover { color: var(--ivory); }
+.caption time { margin-inline-start: .85rem; }
+
+@media (max-width: 40rem) {
+  .hero { align-content: end; padding-bottom: 23svh; }
+  .finale { align-content: end; padding-bottom: 16svh; }
+  .caption { bottom: 12%; }
+}
+h1 span { display: block; font-size: .73em; margin-bottom: .14em; }
+.works-list li > span { font: clamp(1.3rem, 3vw, 2rem) var(--serif); letter-spacing: -.025em; text-transform: none; }
+.works-list p { max-width: 62ch; font-size: .86rem; line-height: 1.65; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-ready] h1 { animation: title-in 1.65s cubic-bezier(.2, .65, .25, 1) both; }
+  @keyframes title-in {
+    from { opacity: 0; transform: translateY(.15em); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

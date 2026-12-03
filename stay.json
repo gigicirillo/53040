@@ -1,0 +1,26 @@
+[
+  {
+    "name": "The Kitchen",
+    "outcome": "Cook at your own pace with a fully equipped kitchen, espresso machine, moka pot and a wine fridge with its own wine list.",
+    "caption": "A fully equipped kitchen with a dedicated wine fridge.",
+    "cue": { "start": 0.03, "end": 0.38 }
+  },
+  {
+    "name": "The Olive Courtyard",
+    "outcome": "A private, enclosed courtyard with a gazebo, outdoor lighting and fibre Wi-Fi.",
+    "caption": "A private courtyard beneath the olive trees.",
+    "cue": { "start": 0.4, "end": 0.73 }
+  },
+  {
+    "name": "Room for Four",
+    "outcome": "A double bedroom and a double sofa bed in the living room, with a television in each space."
+  },
+  {
+    "name": "Everyday Comforts",
+    "outcome": "Air conditioning, fibre Wi-Fi, a safe, washer and dryer, and private covered parking."
+  },
+  {
+    "name": "Da Marco",
+    "outcome": "Tuscan specialties, Italian cooking and pizza at 53040 Ristorante e Pizzeria da Marco, a short walk from the house."
+  }
+]
