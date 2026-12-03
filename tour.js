@@ -9,13 +9,18 @@ const finale = document.querySelector('.finale');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const clips = ['approach', 'walk', 'so-chic'];
 const framesPerClip = 150;
+const blendFrames = 9;
+const clipStride = framesPerClip - blendFrames;
+const timelineEnd = clipStride * (clips.length - 1) + framesPerClip - 1;
 const frames = new Map();
 const clamp = (value, max = 1) => Math.min(max, Math.max(0, value));
 
 let captions = [];
-let requested = 0;
-let painted = -1;
-let lastFrame;
+let playhead;
+let lastTime;
+let direction = 1;
+let previousIndex = -1;
+let painted;
 let lenis;
 let activeLoads = 0;
 
@@ -38,104 +43,143 @@ function load(index) {
   return entry.promise;
 }
 
-function cover(image) {
-  const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
+function drawImage(image, widthMix) {
+  const horizontal = canvas.width / image.width;
+  const vertical = canvas.height / image.height;
+  const fill = Math.max(horizontal, vertical);
+  const scale = fill + (Math.min(horizontal, vertical) - fill) * widthMix;
   const width = image.width * scale;
   const height = image.height * scale;
   context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
-  canvas.dataset.ready = "";
+}
+
+function paint({ first, second, mix, widthMix }) {
+  context.fillStyle = '#0b0b0c';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  drawImage(first, widthMix);
+  if (second && mix > 0) {
+    context.globalAlpha = mix;
+    drawImage(second, widthMix);
+    context.globalAlpha = 1;
+  }
+  canvas.dataset.ready = '';
 }
 
 new ResizeObserver(() => {
   const ratio = Math.min(devicePixelRatio, 2);
   canvas.width = Math.round(stage.clientWidth * ratio);
   canvas.height = Math.round(stage.clientHeight * ratio);
-  if (lastFrame) cover(lastFrame);
+  if (painted) paint(painted);
 }).observe(stage);
+
+function smoothstep(value) {
+  const t = clamp(value);
+  return t * t * (3 - 2 * t);
+}
 
 function update(time) {
   lenis?.raf(time);
   const span = tour.offsetHeight - stage.offsetHeight;
-  const position = clamp(-tour.getBoundingClientRect().top / Math.max(1, span)) * clips.length;
-  const chapter = Math.min(clips.length - 1, Math.floor(position));
-  const progress = position - chapter;
-  requested = chapter * framesPerClip + (motion.matches ? 0 : Math.round(progress * (framesPerClip - 1)));
+  const target = clamp(-tour.getBoundingClientRect().top / Math.max(1, span)) * timelineEnd;
+  const elapsed = Math.min(50, time - (lastTime ?? time));
+  lastTime = time;
+  // A single playhead keeps the same spatial route when the scroll direction changes.
+  if (playhead === undefined || motion.matches || Math.abs(target - playhead) < .04) {
+    playhead = target;
+  } else {
+    playhead += (target - playhead) * (1 - Math.exp(-elapsed / 46));
+  }
+  const chapter = Math.min(clips.length - 1, Math.floor(playhead / clipStride));
+  const local = playhead - chapter * clipStride;
+  const progress = local / (framesPerClip - 1);
+  const incoming = chapter * framesPerClip + (motion.matches
+    ? [50, 62, 149][chapter]
+    : Math.floor(local));
+  const hasOverlap = chapter > 0 && local < blendFrames && !motion.matches;
+  const outgoing = hasOverlap ? incoming - blendFrames : incoming;
+  const blend = hasOverlap ? smoothstep(local / blendFrames) : local - Math.floor(local);
 
-  const prefetch = [0, 1, -1, 2, -2, 4, -4, 8, -8, 12, -12];
-  for (const offset of prefetch) {
-    if (activeLoads >= 6) break;
-    const index = requested + offset;
+  if (incoming !== previousIndex) direction = incoming < previousIndex ? -1 : 1;
+  previousIndex = incoming;
+  const neighbors = [0];
+  for (let distance = 1; distance <= 14; distance++) {
+    neighbors.push(distance * direction, -distance * direction);
+  }
+  const priorities = [...new Set([outgoing, ...neighbors.map(offset => incoming + offset)])];
+  for (const index of priorities) {
+    if (activeLoads >= 8) break;
     if (index >= 0 && index < clips.length * framesPerClip) load(index);
   }
 
-  const nearest = prefetch.map(offset => requested + offset).find(index =>
+  const near = priorities.find(index =>
     Math.floor(index / framesPerClip) === chapter && frames.get(index)?.image
   );
-  if (nearest !== undefined && painted !== nearest) {
-    lastFrame = frames.get(nearest).image;
-    cover(lastFrame);
-    painted = nearest;
-  }
-  for (const index of frames.keys()) {
-    if (Math.abs(index - requested) > 24 && index % framesPerClip !== 0) frames.delete(index);
+  const first = frames.get(outgoing)?.image;
+  const second = frames.get(incoming)?.image;
+  const following = !motion.matches && incoming % framesPerClip < framesPerClip - 1
+    ? frames.get(incoming + 1)?.image
+    : undefined;
+  const fallback = frames.get(near)?.image;
+  const visible = hasOverlap ? first ?? second ?? fallback : second ?? fallback;
+  const widthMix = chapter === 1 && stage.clientWidth < stage.clientHeight
+    ? smoothstep((progress - .1) / .13) * smoothstep((.71 - progress) / .12)
+    : 0;
+  if (visible) {
+    const next = {
+      first: visible,
+      second: hasOverlap ? (first ? second : undefined) : (second ? following : undefined),
+      mix: blend,
+      widthMix
+    };
+    if (!painted || Object.keys(next).some(key => next[key] !== painted[key])) {
+      painted = next;
+      paint(painted);
+    }
   }
 
-  hero.style.opacity = clamp(1 - position * 1.6);
-  enter.inert = position > .45;
-  finale.style.opacity = clamp((position - 2.64) / .16);
-  const visibleClip = Math.floor(painted / framesPerClip);
-  const visibleProgress = motion.matches ? progress : (painted % framesPerClip) / (framesPerClip - 1);
+  for (const [index, entry] of frames) {
+    if (Math.abs(index - incoming) > 24 && Math.abs(index - outgoing) > 24 &&
+        index % framesPerClip !== 0 && entry.image) frames.delete(index);
+  }
+
+  hero.style.opacity = clamp(1 - playhead / 90);
+  enter.inert = playhead > 65;
+  finale.style.opacity = smoothstep((playhead - (timelineEnd - 55)) / 24);
+  const shownProgress = !motion.matches && near !== undefined
+    ? (near % framesPerClip) / (framesPerClip - 1)
+    : progress;
   for (const { element, start, end } of captions) {
-    element.style.opacity = visibleClip === 1
-      ? clamp(Math.min(visibleProgress - start, end - visibleProgress) / .06)
+    element.style.opacity = chapter === 1
+      ? smoothstep(Math.min(shownProgress - start, end - shownProgress) / .07)
       : 0;
   }
   requestAnimationFrame(update);
 }
 
-function projectDetails(element, project) {
-  const title = document.createElement('span');
-  title.textContent = project.name;
-  element.append(title);
-  if (project.year) {
-    const year = document.createElement('time');
-    year.dateTime = String(project.year);
-    year.textContent = project.year;
-    element.append(year);
-  }
-  const description = document.createElement('p');
-  description.textContent = project.outcome;
-  element.append(description);
-}
-
-function showProjects(projects) {
-  for (const project of projects) {
-    const item = document.createElement('li');
-    projectDetails(item, project);
-    document.querySelector('.works-list').append(item);
-  }
-  captions = projects.filter(project => project.cue).map(project => {
+function showCaptions(items) {
+  const container = document.querySelector('.captions');
+  captions = items.map(({ name, caption, cue }) => {
     const element = document.createElement('div');
     element.className = 'caption';
     element.setAttribute('aria-hidden', 'true');
-    projectDetails(element, {
-      ...project,
-      name: `53040 Boutique House · ${project.name}`,
-      outcome: project.caption ?? project.outcome
-    });
-    document.querySelector('.captions').append(element);
-    return { element, ...project.cue };
+    const title = document.createElement('span');
+    title.textContent = name;
+    const description = document.createElement('p');
+    description.textContent = caption;
+    element.append(title, description);
+    container.append(element);
+    return { element, ...cue };
   });
 }
 
 function syncMotion() {
   lenis?.destroy();
-  lenis = !motion.matches && window.Lenis ? new window.Lenis({ lerp: .085, anchors: true }) : undefined;
+  lenis = !motion.matches && window.Lenis ? new window.Lenis({ lerp: .12, anchors: true }) : undefined;
 }
 
 async function start() {
   loader.hidden = false;
-  const initial = [0, 1, 2, 3, 150, 300];
+  const initial = [0, 1, 2, 3, 4, 5, 141, 150, 291, 300, 449];
   let settled = 0;
   const opening = await Promise.all(initial.map(async index => {
     const image = await load(index);
@@ -146,14 +190,14 @@ async function start() {
   }));
   loader.hidden = true;
   hero.dataset.ready = '';
-  if (opening[0]) cover(opening[0]);
+  if (opening[0]) paint({ first: opening[0], widthMix: 0 });
   syncMotion();
   motion.addEventListener('change', syncMotion);
   requestAnimationFrame(update);
 }
 
 fetch('stay.json').then(response => {
-  if (!response.ok) throw new Error('Stay details unavailable');
+  if (!response.ok) throw new Error('Didascalie non disponibili');
   return response.json();
-}).then(showProjects).catch(error => console.error(error));
+}).then(showCaptions).catch(error => console.error(error));
 start();
