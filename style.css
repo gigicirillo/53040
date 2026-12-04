@@ -26,9 +26,10 @@ a:focus-visible { outline: 1px solid var(--ivory); outline-offset: .5rem; }
 .loader[hidden] { display: none; }
 progress { width: 7rem; height: 2px; accent-color: var(--brass); }
 .tour { position: relative; }
+.tour-entry-point { position: absolute; top: 41vh; top: 41svh; left: 0; }
 .chapter, .stage { height: 100vh; height: 100svh; }
 .stage { position: sticky; top: 0; overflow: hidden; isolation: isolate; margin-bottom: -100vh; margin-bottom: -100svh; }
-.stage { background: center / cover no-repeat url("media/living-night.jpg"); }
+.stage { background: center / cover no-repeat url("frames/approach/frame_0001.jpg"); }
 canvas { opacity: 0; }
 canvas[data-ready] { opacity: 1; }
 canvas, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }

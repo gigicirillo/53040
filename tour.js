@@ -157,9 +157,9 @@ function update(time) {
         index % framesPerClip !== 0 && entry.image) frames.delete(index);
   }
 
-  hero.style.opacity = clamp(1 - playhead / 90);
-  enter.inert = playhead > 65;
-  finale.style.opacity = smoothstep((playhead - (timelineEnd - 55)) / 24);
+  hero.style.opacity = clamp(1 - playhead / 72);
+  enter.inert = playhead > 60;
+  finale.style.opacity = smoothstep((playhead - (timelineEnd - 37)) / 22);
   const shownProgress = !motion.matches && near !== undefined
     ? (near % framesPerClip) / (framesPerClip - 1)
     : progress;

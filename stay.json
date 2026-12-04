@@ -2,11 +2,17 @@
   {
     "name": "La cucina",
     "caption": "Completamente attrezzata, con cantina refrigerata e carta dei vini.",
-    "cue": { "start": 0.21, "end": 0.59 }
+    "cue": {
+      "start": 0.04,
+      "end": 0.38
+    }
   },
   {
     "name": "Il cortile degli ulivi",
     "caption": "Uno spazio privato e recintato, con gazebo e illuminazione esterna.",
-    "cue": { "start": 0.61, "end": 0.79 }
+    "cue": {
+      "start": 0.4,
+      "end": 0.7
+    }
   }
 ]
