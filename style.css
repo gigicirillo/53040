@@ -211,3 +211,77 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 }
 .viewer-stage { display: flex; align-items: center; justify-content: center; }
 .viewer-stage img { flex: none; }
+
+/* The property information reads as a warm editorial page below the cinematic tour. */
+.house-details { background: #f0eadf; color: #24211d; color-scheme: light; }
+.house-details a:focus-visible, .house-details button:focus-visible { outline: 2px solid #674e37; }
+.house-details .eyebrow, .house-details figcaption { color: #674e37; }
+.house-details .works { padding-block: clamp(4rem, 8vw, 8rem); }
+.house-details .works-list li { padding-block: 1.65rem; }
+.house-details .works-list p { max-width: 77ch; }
+.house-details .contact {
+  width: 100%;
+  min-height: 0;
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+  background: #e4dacb;
+}
+.house-details .contact h2 { font-size: clamp(3.5rem, 8vw, 8rem); }
+.house-details .contact a { color: #59412c; border-radius: 100vw; }
+.house-details .contact a:hover { background: #59412c; color: #fff7eb; }
+.glass {
+  border: 1px solid #fff6;
+  background: #211b16a6;
+  color: #fff7eb;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-radius: 100vw;
+}
+.gallery { padding-block: clamp(3.5rem, 7vw, 7rem); }
+.gallery-heading { align-items: center; }
+.gallery-heading h2 { font-size: clamp(3.3rem, 8vw, 8rem); }
+.gallery-open {
+  min-height: 44px;
+  padding: .65rem 1rem;
+  font: .78rem var(--mono);
+  background: #5d4434;
+  cursor: pointer;
+}
+.gallery-open span { margin-inline-start: .45rem; }
+.gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.gallery-grid .gallery-tile {
+  position: relative;
+  grid-column: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: .6rem;
+}
+.gallery-label {
+  position: absolute;
+  left: .65rem;
+  bottom: .65rem;
+  padding: .45rem .7rem;
+  font: .73rem var(--mono);
+}
+.viewer-shell { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.photo-viewer .viewer-close { background: #fff2; border-radius: 50%; }
+.viewer-controls { padding: .2rem; }
+.photo-viewer .viewer-controls button { border-color: transparent; border-radius: 50%; }
+.photo-viewer .viewer-controls button:hover { background: #fff2; }
+.viewer-filmstrip { display: flex; gap: .4rem; overflow-x: auto; padding: .35rem; scrollbar-width: thin; }
+.photo-viewer .viewer-filmstrip button {
+  flex: 0 0 56px;
+  height: 48px;
+  padding: 2px;
+  opacity: .7;
+  border-color: transparent;
+  border-radius: .3rem;
+}
+.photo-viewer .viewer-filmstrip button[aria-current], .photo-viewer .viewer-filmstrip button:hover {
+  border-color: var(--ivory);
+  opacity: 1;
+}
+.viewer-filmstrip img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: .2rem; }
+@media (max-width: 40rem) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-grid .gallery-tile:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .gallery-label { left: .35rem; bottom: .35rem; }
+}

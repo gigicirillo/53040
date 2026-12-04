@@ -42,6 +42,7 @@
       <div class="chapter" aria-hidden="true"></div>
       <div class="chapter" aria-hidden="true"></div>
     </div>
+    <div class="house-details">
     <section class="works" aria-labelledby="works-title">
       <p class="eyebrow">53040 Boutique House Da Marco · Cetona</p>
       <h2 id="works-title">Il soggiorno</h2>
@@ -72,16 +73,17 @@
     <section class="gallery" id="galleria" aria-labelledby="gallery-title" hidden>
       <header class="gallery-heading">
         <h2 id="gallery-title">Galleria</h2>
-        <p>Apri una foto per ingrandirla e sfogliare gli ambienti.</p>
+        <button type="button" class="gallery-open glass">Sfoglia tutte le foto <span aria-hidden="true">↗</span></button>
       </header>
       <div class="gallery-grid"></div>
     </section>
+    </div>
   </main>
   <dialog class="photo-viewer" aria-label="Galleria fotografica" data-lenis-prevent>
     <div class="viewer-shell">
       <header class="viewer-bar">
         <p class="viewer-count" aria-live="polite"></p>
-        <button type="button" class="viewer-close" aria-label="Chiudi galleria" autofocus>×</button>
+        <button type="button" class="viewer-close glass" aria-label="Chiudi galleria" autofocus>×</button>
       </header>
       <div class="viewer-stage">
         <img alt="" draggable="false">
@@ -89,13 +91,14 @@
       <p class="viewer-status" role="status" hidden></p>
       <footer class="viewer-footer">
         <p class="viewer-caption"></p>
-        <div class="viewer-controls">
+        <div class="viewer-controls glass">
           <button type="button" data-action="previous" aria-label="Foto precedente">←</button>
           <button type="button" data-action="zoom-out" aria-label="Riduci zoom">−</button>
           <button type="button" data-action="zoom-in" aria-label="Ingrandisci">+</button>
           <button type="button" data-action="next" aria-label="Foto successiva">→</button>
         </div>
       </footer>
+      <div class="viewer-filmstrip" aria-label="Miniature delle foto"></div>
     </div>
   </dialog>
 </body>

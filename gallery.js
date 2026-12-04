@@ -30,6 +30,9 @@
   const gallery = document.querySelector('.gallery');
   const grid = gallery.querySelector('.gallery-grid');
   const dialog = document.querySelector('.photo-viewer');
+  const filmstrip = dialog.querySelector('.viewer-filmstrip');
+  const openAll = gallery.querySelector('.gallery-open');
+  const featured = new Map([[19, 'Salotto'], [26, 'Camera'], [24, 'Cortile']]);
   const stage = dialog.querySelector('.viewer-stage');
   const image = stage.querySelector('img');
   const count = dialog.querySelector('.viewer-count');
@@ -84,6 +87,11 @@
     status.textContent = 'Caricamento foto…';
     status.hidden = false;
     image.src = path(id);
+    const previous = filmstrip.querySelector('[aria-current]');
+    previous?.removeAttribute('aria-current');
+    const active = filmstrip.children[current];
+    active.setAttribute('aria-current', 'true');
+    active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     draw();
   }
 
@@ -98,25 +106,44 @@
     status.textContent = 'Foto non disponibile.';
   });
 
-  photos.forEach(([id, label], index) => {
+  function openViewer(button, index) {
+    opener = button;
+    dialog.showModal();
+    show(index);
+  }
+
+  function thumbnail(id, label) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'gallery-tile';
-    button.setAttribute('aria-label', `Apri foto ${index + 1}: ${label}`);
-
+    button.setAttribute('aria-label', label);
     const preview = new Image();
-    preview.src = path(id, true);
     preview.alt = '';
     preview.loading = 'lazy';
     preview.decoding = 'async';
+    preview.src = path(id, true);
     button.append(preview);
-    button.addEventListener('click', () => {
-      opener = button;
-      dialog.showModal();
-      show(index);
-    });
-    grid.append(button);
+    return button;
+  }
+
+  photos.forEach(([id, label], index) => {
+    const item = thumbnail(id, `Foto ${index + 1} · ${label}`);
+    item.addEventListener('click', () => show(index));
+    filmstrip.append(item);
   });
+
+  for (const [id, label] of featured) {
+    const index = photos.findIndex(photo => photo[0] === id);
+    const button = thumbnail(id, `Apri foto · ${label}`);
+    button.className = 'gallery-tile';
+    const name = document.createElement('span');
+    name.className = 'glass gallery-label';
+    name.textContent = label;
+    button.append(name);
+    button.addEventListener('click', () => openViewer(button, index));
+    grid.append(button);
+  }
+
+  openAll.addEventListener('click', () => openViewer(openAll, 0));
   gallery.hidden = false;
 
   close.addEventListener('click', () => dialog.close());
