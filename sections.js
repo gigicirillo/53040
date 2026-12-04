@@ -1,44 +1,41 @@
 (() => {
   const panels = [...document.querySelectorAll('[data-stay-panel]')];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const viewer = document.querySelector('.photo-viewer');
-  let lastWheel = 0;
-  let moving = false;
+  let previousY = window.scrollY;
   let direction = 0;
+  let settleTimer;
 
-  // Wheel gestures move by one editorial section. Touch keeps native snap scrolling.
-  window.addEventListener('wheel', event => {
-    if (reducedMotion.matches || viewer.open || event.ctrlKey ||
-        Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+  function alignPanel() {
+    if (motion.matches || viewer.open || direction === 0) return;
+    if (panels[0].getBoundingClientRect().top > 0 ||
+        panels.at(-1).getBoundingClientRect().bottom < innerHeight - 2) return;
 
-    const nextDirection = Math.sign(event.deltaY);
-    const now = performance.now();
-    const sameGesture = now - lastWheel < 180 && direction === nextDirection;
-    lastWheel = now;
-    if (moving && sameGesture) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      return;
-    }
-    moving = false;
-
-    const index = panels.findIndex(panel => {
-      const rect = panel.getBoundingClientRect();
-      return rect.top <= 4 && rect.bottom > 4;
+    const nearby = panels.find(panel => {
+      const top = panel.getBoundingClientRect().top;
+      return top * direction > 2 && Math.abs(top) <= innerHeight * .35;
     });
-    const panel = panels[index];
-    const next = panels[index + nextDirection];
-    if (!panel || !next) return;
-    const rect = panel.getBoundingClientRect();
+    if (!nearby) return;
 
-    // On short viewports, let readers finish a section that exceeds one screen.
-    if (rect.height > innerHeight + 8 &&
-        (nextDirection > 0 ? rect.bottom > innerHeight + 8 : rect.top < -8)) return;
+    if (lenis) {
+      lenis.scrollTo(nearby, { lerp: .12 });
+    } else {
+      nearby.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  }
 
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    moving = true;
-    direction = nextDirection;
-    next.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  }, { capture: true, passive: false });
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y === previousY) return;
+    direction = Math.sign(y - previousY);
+    previousY = y;
+    if (!('onscrollend' in document)) {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(alignPanel, 150);
+    }
+  }, { passive: true });
+
+  window.addEventListener('scrollend', alignPanel);
+  document.addEventListener('scrollend', event => {
+    if (event.target === document) alignPanel();
+  });
 })();

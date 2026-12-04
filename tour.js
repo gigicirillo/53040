@@ -23,6 +23,9 @@ let previousIndex = -1;
 let painted;
 let lenis;
 let activeLoads = 0;
+let stageWidth = 0;
+let stageHeight = 0;
+let span = 1;
 
 function load(index) {
   if (frames.has(index)) return frames.get(index).promise;
@@ -32,9 +35,15 @@ function load(index) {
   activeLoads++;
   entry.promise = new Promise((resolve) => {
     const image = new Image();
-    image.onload = () => {
-      entry.image = image;
-      resolve(image);
+    image.decoding = 'async';
+    image.onload = async () => {
+      try {
+        await image.decode();
+        entry.image = image;
+        resolve(image);
+      } catch {
+        resolve(null);
+      }
     };
     image.onerror = () => resolve(null);
     image.src = `frames/${clip}/frame_${number}.jpg`;
@@ -66,9 +75,12 @@ function paint({ first, second, mix, widthMix }) {
 }
 
 new ResizeObserver(() => {
-  const ratio = Math.min(devicePixelRatio, 2);
-  canvas.width = Math.round(stage.clientWidth * ratio);
-  canvas.height = Math.round(stage.clientHeight * ratio);
+  stageWidth = stage.clientWidth;
+  stageHeight = stage.clientHeight;
+  span = Math.max(1, tour.offsetHeight - stageHeight);
+  const ratio = Math.min(devicePixelRatio, 1.5);
+  canvas.width = Math.round(stageWidth * ratio);
+  canvas.height = Math.round(stageHeight * ratio);
   if (painted) paint(painted);
 }).observe(stage);
 
@@ -79,15 +91,21 @@ function smoothstep(value) {
 
 function update(time) {
   lenis?.raf(time);
-  const span = tour.offsetHeight - stage.offsetHeight;
-  const target = clamp(-tour.getBoundingClientRect().top / Math.max(1, span)) * timelineEnd;
+  requestAnimationFrame(update);
+  const bounds = tour.getBoundingClientRect();
+  if (bounds.bottom <= 0 || bounds.top >= innerHeight) {
+    lastTime = undefined;
+    playhead = undefined;
+    return;
+  }
+  const target = clamp(-bounds.top / span) * timelineEnd;
   const elapsed = Math.min(50, time - (lastTime ?? time));
   lastTime = time;
   // A single playhead keeps the same spatial route when the scroll direction changes.
   if (playhead === undefined || motion.matches || Math.abs(target - playhead) < .04) {
     playhead = target;
   } else {
-    playhead += (target - playhead) * (1 - Math.exp(-elapsed / 46));
+    playhead += (target - playhead) * (1 - Math.exp(-elapsed / 28));
   }
   const chapter = Math.min(clips.length - 1, Math.floor(playhead / clipStride));
   const local = playhead - chapter * clipStride;
@@ -101,11 +119,8 @@ function update(time) {
 
   if (incoming !== previousIndex) direction = incoming < previousIndex ? -1 : 1;
   previousIndex = incoming;
-  const neighbors = [0];
-  for (let distance = 1; distance <= 14; distance++) {
-    neighbors.push(distance * direction, -distance * direction);
-  }
-  const priorities = [...new Set([outgoing, ...neighbors.map(offset => incoming + offset)])];
+  const neighbors = motion.matches ? [0] : [0, 1, -1, 2 * direction, 3 * direction, 5 * direction, 8 * direction, 12 * direction, -2, 2, -4, 4, -8, 8];
+  const priorities = [...new Set([incoming, outgoing, ...neighbors.map(offset => incoming + offset)])];
   for (const index of priorities) {
     if (activeLoads >= 8) break;
     if (index >= 0 && index < clips.length * framesPerClip) load(index);
@@ -121,7 +136,7 @@ function update(time) {
     : undefined;
   const fallback = frames.get(near)?.image;
   const visible = hasOverlap ? first ?? second ?? fallback : second ?? fallback;
-  const widthMix = chapter === 1 && stage.clientWidth < stage.clientHeight
+  const widthMix = chapter === 1 && stageWidth < stageHeight
     ? smoothstep((progress - .1) / .13) * smoothstep((.71 - progress) / .12)
     : 0;
   if (visible) {
@@ -153,7 +168,6 @@ function update(time) {
       ? smoothstep(Math.min(shownProgress - start, end - shownProgress) / .07)
       : 0;
   }
-  requestAnimationFrame(update);
 }
 
 function showCaptions(items) {
@@ -174,7 +188,7 @@ function showCaptions(items) {
 
 function syncMotion() {
   lenis?.destroy();
-  lenis = !motion.matches && window.Lenis ? new window.Lenis({ lerp: .12, anchors: true }) : undefined;
+  lenis = !motion.matches && window.Lenis ? new window.Lenis({ lerp: .105, anchors: true }) : undefined;
 }
 
 async function start() {
@@ -191,6 +205,14 @@ async function start() {
   loader.hidden = true;
   hero.dataset.ready = '';
   if (opening[0]) paint({ first: opening[0], widthMix: 0 });
+  if (!window.Lenis) {
+    await new Promise(resolve => {
+      const fallback = document.createElement('script');
+      fallback.src = 'vendor/lenis-1.3.11.min.js';
+      fallback.onload = fallback.onerror = resolve;
+      document.head.append(fallback);
+    });
+  }
   syncMotion();
   motion.addEventListener('change', syncMotion);
   requestAnimationFrame(update);

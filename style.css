@@ -349,8 +349,6 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   min-height: 100vh;
   min-height: 100svh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 .stay-panel:nth-of-type(even) { background: #e7ded0; }
 .stay-panel-copy {
@@ -368,11 +366,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   object-fit: cover;
 }
 .stay-panel:nth-of-type(even) > img { order: -1; }
-.contact { scroll-snap-align: start; scroll-margin-top: 4rem; }
+.contact { scroll-margin-top: 4rem; }
 #tour, #galleria { scroll-margin-top: 4rem; }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; }
-}
 @media (max-width: 46rem) {
   .stay-panel { grid-template-columns: 1fr; grid-template-rows: 36svh 1fr; }
   .stay-panel > img, .stay-panel:nth-of-type(even) > img { order: -1; height: 100%; min-height: 0; }
