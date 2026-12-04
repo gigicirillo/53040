@@ -8,10 +8,8 @@ const enter = document.querySelector('.enter');
 const finale = document.querySelector('.finale');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const clips = ['approach', 'walk', 'so-chic'];
-const framesPerClip = 150;
-const blendFrames = 9;
-const clipStride = framesPerClip - blendFrames;
-const timelineEnd = clipStride * (clips.length - 1) + framesPerClip - 1;
+const framesPerClip = 240;
+const timelineEnd = framesPerClip * clips.length - 1;
 const frames = new Map();
 const clamp = (value, max = 1) => Math.min(max, Math.max(0, value));
 
@@ -62,15 +60,12 @@ function drawImage(image, widthMix) {
   context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
 }
 
-function paint({ first, second, mix, widthMix }) {
-  context.fillStyle = '#0b0b0c';
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  drawImage(first, widthMix);
-  if (second && mix > 0) {
-    context.globalAlpha = mix;
-    drawImage(second, widthMix);
-    context.globalAlpha = 1;
+function paint({ image, widthMix }) {
+  if (widthMix > 0) {
+    context.fillStyle = '#0b0b0c';
+    context.fillRect(0, 0, canvas.width, canvas.height);
   }
+  drawImage(image, widthMix);
   canvas.dataset.ready = '';
 }
 
@@ -78,7 +73,7 @@ new ResizeObserver(() => {
   stageWidth = stage.clientWidth;
   stageHeight = stage.clientHeight;
   span = Math.max(1, tour.offsetHeight - stageHeight);
-  const ratio = Math.min(devicePixelRatio, 1.5);
+  const ratio = Math.min(devicePixelRatio, 2, 1920 / Math.max(stageWidth, stageHeight));
   canvas.width = Math.round(stageWidth * ratio);
   canvas.height = Math.round(stageHeight * ratio);
   if (painted) paint(painted);
@@ -107,59 +102,45 @@ function update(time) {
   } else {
     playhead += (target - playhead) * (1 - Math.exp(-elapsed / 28));
   }
-  const chapter = Math.min(clips.length - 1, Math.floor(playhead / clipStride));
-  const local = playhead - chapter * clipStride;
+  const chapter = Math.min(clips.length - 1, Math.floor(playhead / framesPerClip));
+  const local = playhead - chapter * framesPerClip;
   const progress = local / (framesPerClip - 1);
   const incoming = chapter * framesPerClip + (motion.matches
-    ? [50, 62, 149][chapter]
+    ? [80, 99, 239][chapter]
     : Math.floor(local));
-  const hasOverlap = chapter > 0 && local < blendFrames && !motion.matches;
-  const outgoing = hasOverlap ? incoming - blendFrames : incoming;
-  const blend = hasOverlap ? smoothstep(local / blendFrames) : local - Math.floor(local);
 
   if (incoming !== previousIndex) direction = incoming < previousIndex ? -1 : 1;
   previousIndex = incoming;
   const neighbors = motion.matches ? [0] : [0, 1, -1, 2 * direction, 3 * direction, 5 * direction, 8 * direction, 12 * direction, -2, 2, -4, 4, -8, 8];
-  const priorities = [...new Set([incoming, outgoing, ...neighbors.map(offset => incoming + offset)])];
+  const priorities = [...new Set(neighbors.map(offset => incoming + offset))];
   for (const index of priorities) {
     if (activeLoads >= 8) break;
     if (index >= 0 && index < clips.length * framesPerClip) load(index);
   }
 
-  const near = priorities.find(index =>
-    Math.floor(index / framesPerClip) === chapter && frames.get(index)?.image
-  );
-  const first = frames.get(outgoing)?.image;
-  const second = frames.get(incoming)?.image;
-  const following = !motion.matches && incoming % framesPerClip < framesPerClip - 1
-    ? frames.get(incoming + 1)?.image
-    : undefined;
-  const fallback = frames.get(near)?.image;
-  const visible = hasOverlap ? first ?? second ?? fallback : second ?? fallback;
-  const widthMix = chapter === 1 && stageWidth < stageHeight
-    ? smoothstep((progress - .1) / .13) * smoothstep((.71 - progress) / .12)
-    : 0;
-  if (visible) {
-    const next = {
-      first: visible,
-      second: hasOverlap ? (first ? second : undefined) : (second ? following : undefined),
-      mix: blend,
-      widthMix
-    };
-    if (!painted || Object.keys(next).some(key => next[key] !== painted[key])) {
-      painted = next;
-      paint(painted);
-    }
+  const near = priorities.reduce((best, index) => {
+    if (Math.floor(index / framesPerClip) !== chapter || !frames.get(index)?.image) return best;
+    return best === undefined || Math.abs(index - incoming) < Math.abs(best - incoming) ? index : best;
+  }, undefined);
+  const visible = frames.get(near)?.image;
+  let widthMix = 0;
+  if (stageWidth < stageHeight) {
+    if (chapter === 1) widthMix = smoothstep((progress - .1) / .13) * smoothstep((.71 - progress) / .12);
+    if (chapter === 2) widthMix = smoothstep((progress - .07) / .1) * smoothstep((.41 - progress) / .11);
+  }
+  if (visible && (painted?.image !== visible || painted.widthMix !== widthMix)) {
+    painted = { image: visible, widthMix };
+    paint(painted);
   }
 
   for (const [index, entry] of frames) {
-    if (Math.abs(index - incoming) > 24 && Math.abs(index - outgoing) > 24 &&
+    if (Math.abs(index - incoming) > 24 &&
         index % framesPerClip !== 0 && entry.image) frames.delete(index);
   }
 
-  hero.style.opacity = clamp(1 - playhead / 72);
-  enter.inert = playhead > 60;
-  finale.style.opacity = smoothstep((playhead - (timelineEnd - 37)) / 22);
+  hero.style.opacity = clamp(1 - playhead / 116);
+  enter.inert = playhead > 96;
+  finale.style.opacity = smoothstep((playhead - (timelineEnd - 59)) / 35);
   const shownProgress = !motion.matches && near !== undefined
     ? (near % framesPerClip) / (framesPerClip - 1)
     : progress;
@@ -193,7 +174,7 @@ function syncMotion() {
 
 async function start() {
   loader.hidden = false;
-  const initial = [0, 1, 2, 3, 4, 5, 141, 150, 291, 300, 449];
+  const initial = [0, 1, 2, 3, 4, 5, 239, 240, 479, 480, 719];
   let settled = 0;
   const opening = await Promise.all(initial.map(async index => {
     const image = await load(index);
@@ -204,7 +185,7 @@ async function start() {
   }));
   loader.hidden = true;
   hero.dataset.ready = '';
-  if (opening[0]) paint({ first: opening[0], widthMix: 0 });
+  if (opening[0]) paint({ image: opening[0], widthMix: 0 });
   if (!window.Lenis) {
     await new Promise(resolve => {
       const fallback = document.createElement('script');
