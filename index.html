@@ -13,6 +13,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
   <script defer src="tour.js"></script>
   <script defer src="gallery.js"></script>
+  <script defer src="sections.js"></script>
 </head>
 <body>
   <div class="loader" role="status" hidden>
@@ -20,6 +21,28 @@
     <progress max="100" value="0" aria-label="Caricamento del tour"></progress>
     <span class="percentage" aria-hidden="true">0%</span>
   </div>
+  <header class="site-header glass">
+    <a class="site-logo" href="#tour" aria-label="53040, torna all’inizio">53040</a>
+    <div class="header-links">
+      <nav aria-label="Menu principale">
+        <a href="#tour">Tour</a>
+        <a href="#soggiorno">Soggiorno</a>
+        <a href="#galleria">Galleria</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/53040_ristorante/" aria-label="Instagram del Ristorante 53040">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/53040ristorante" aria-label="Facebook del Ristorante 53040">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.5-.1-2.4 0-4 1.5-4 4.1V10H8v3h2.8v8H14Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  <a class="booking-pin glass" href="https://wa.me/393471893455" aria-label="Prenota ora su WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Prenota ora
+  </a>
   <main>
     <div class="tour" id="tour">
       <div class="stage">
@@ -27,7 +50,7 @@
         <div class="shade"></div>
         <div class="hero">
           <p class="eyebrow">Cetona · Toscana</p>
-          <h1><span>53040</span> Boutique House</h1>
+          <h1>Boutique House</h1>
           <a class="enter" href="#journey">Entra <span aria-hidden="true">↓</span></a>
         </div>
         <div class="captions"></div>
@@ -43,31 +66,60 @@
       <div class="chapter" aria-hidden="true"></div>
     </div>
     <div class="house-details">
-    <section class="works" aria-labelledby="works-title">
-      <p class="eyebrow">53040 Boutique House Da Marco · Cetona</p>
-      <h2 id="works-title">Il soggiorno</h2>
-      <div class="stay-overview">
-        <div>
-          <p class="intro">Nel suggestivo borgo di Cetona, nel cuore della Toscana, 53040 Boutique House Da Marco è una struttura accogliente e curata, ideale per chi desidera trascorrere una vacanza all’insegna del relax, della comodità e della scoperta del territorio.</p>
-          <p class="intro">L’alloggio può ospitare fino a 4 persone ed è caratterizzato da ambienti confortevoli e funzionali, pensati per offrire tutto il necessario durante il soggiorno.</p>
+      <section class="stay-panel" data-stay-panel id="soggiorno" aria-labelledby="stay-title-0">
+        <div class="stay-panel-copy">
+          <p class="eyebrow">Cetona · Toscana</p>
+          <h2 id="stay-title-0">Il soggiorno</h2>
+          <p>Nel suggestivo borgo di Cetona, nel cuore della Toscana, 53040 Boutique House Da Marco è una struttura accogliente e curata, ideale per chi desidera trascorrere una vacanza all’insegna del relax, della comodità e della scoperta del territorio.</p>
+          <p>L’alloggio può ospitare fino a 4 persone ed è caratterizzato da ambienti confortevoli e funzionali, pensati per offrire tutto il necessario durante il soggiorno.</p>
         </div>
-        <figure class="kitchen-photo">
-          <img src="media/cucina.jpg" width="1000" height="1333" loading="lazy" decoding="async" alt="La cucina della casa con il piano di lavoro, il lavello, i fornelli e la penisola">
-          <figcaption class="eyebrow">La cucina</figcaption>
-        </figure>
-      </div>
-      <ul class="works-list">
-        <li><span>Camera e salotto</span><p>La zona notte dispone di una camera matrimoniale, mentre il soggiorno offre un ulteriore spazio dedicato al relax, con divano letto matrimoniale e Smart TV. È presente anche una seconda televisione nella camera da letto.</p></li>
-        <li><span>Cucina e cantina</span><p>La cucina è completamente attrezzata e permette di organizzare i pasti in autonomia, grazie alla presenza di frigorifero con congelatore, forno ventilato, lavastoviglie, tostapane, macchina da caffè espresso, moka e tutte le principali dotazioni per cucinare. Troverete anche una cantina per i vini refrigerata con la sua carta dedicata.</p></li>
-        <li><span>Comfort e lavanderia</span><p>Tra i comfort disponibili troviamo aria condizionata, connessione Wi-Fi in fibra ottica e cassaforte. La struttura dispone inoltre di una zona lavanderia attrezzata con lavatrice e asciugatrice, ferro e asse da stiro. È disponibile anche un asciugacapelli.</p></li>
-        <li><span>Sicurezza</span><p>Per una maggiore tranquillità, l’alloggio è dotato di rilevatori di fumo e monossido di carbonio ed estintore.</p></li>
-        <li><span>Cortile privato e parcheggio</span><p>All’esterno, gli ospiti possono usufruire di un gazebo e di un cortile recintato, ideali per trascorrere momenti di relax all’aria aperta. La connessione Wi-Fi in fibra ottica è disponibile anche negli spazi esterni, dotati di illuminazione. È inoltre disponibile un parcheggio privato coperto direttamente presso la struttura.</p></li>
-        <li><span>Ristorante e Pizzeria da Marco</span><p>A poche decine di metri dalla casa, il 53040 Ristorante e Pizzeria da Marco, gestito dal proprietario, propone cucina italiana e toscana, pizze e specialità locali.</p></li>
-      </ul>
-      <p class="intro stay-summary">Un soggiorno indipendente, con ambienti confortevoli, spazi esterni riservati e tutti i principali servizi per vivere al meglio una vacanza nel cuore della Toscana.</p>
-    </section>
-    <section class="contact" aria-labelledby="contact-title">
+        <img src="media/gallery/19.jpg" loading="lazy" decoding="async" alt="Soggiorno e cucina della casa con camino acceso">
+      </section>
+      <section class="stay-panel" data-stay-panel aria-labelledby="stay-title-1">
+        <div class="stay-panel-copy">
+          <h2 id="stay-title-1">Camera e salotto</h2>
+          <p>La zona notte dispone di una camera matrimoniale, mentre il soggiorno offre un ulteriore spazio dedicato al relax, con divano letto matrimoniale e Smart TV. È presente anche una seconda televisione nella camera da letto.</p>
+        </div>
+        <img src="media/gallery/26.jpg" loading="lazy" decoding="async" alt="Camera matrimoniale illuminata dalle applique">
+      </section>
+      <section class="stay-panel" data-stay-panel aria-labelledby="stay-title-2">
+        <div class="stay-panel-copy">
+          <h2 id="stay-title-2">Cucina e cantina</h2>
+          <p>La cucina è completamente attrezzata e permette di organizzare i pasti in autonomia, grazie alla presenza di frigorifero con congelatore, forno ventilato, lavastoviglie, tostapane, macchina da caffè espresso, moka e tutte le principali dotazioni per cucinare. Troverete anche una cantina per i vini refrigerata con la sua carta dedicata.</p>
+        </div>
+        <img src="media/gallery/23.jpg" loading="lazy" decoding="async" alt="Pensili, piano di lavoro e penisola della cucina">
+      </section>
+      <section class="stay-panel" data-stay-panel aria-labelledby="stay-title-3">
+        <div class="stay-panel-copy">
+          <h2 id="stay-title-3">Comfort e lavanderia</h2>
+          <p>Tra i comfort disponibili troviamo aria condizionata, connessione Wi-Fi in fibra ottica e cassaforte. La struttura dispone inoltre di una zona lavanderia attrezzata con lavatrice e asciugatrice, ferro e asse da stiro. È disponibile anche un asciugacapelli.</p>
+        </div>
+        <img src="media/gallery/12.jpg" loading="lazy" decoding="async" alt="Il bagno, con lavabo e doccia rivestita in verde">
+      </section>
+      <section class="stay-panel" data-stay-panel aria-labelledby="stay-title-4">
+        <div class="stay-panel-copy">
+          <h2 id="stay-title-4">Sicurezza</h2>
+          <p>Per una maggiore tranquillità, l’alloggio è dotato di rilevatori di fumo e monossido di carbonio ed estintore.</p>
+        </div>
+        <img src="media/gallery/14.jpg" loading="lazy" decoding="async" alt="Scala interna in pietra con luci a parete">
+      </section>
+      <section class="stay-panel" data-stay-panel aria-labelledby="stay-title-5">
+        <div class="stay-panel-copy">
+          <h2 id="stay-title-5">Cortile privato e parcheggio</h2>
+          <p>All’esterno, gli ospiti possono usufruire di un gazebo e di un cortile recintato, ideali per trascorrere momenti di relax all’aria aperta. La connessione Wi-Fi in fibra ottica è disponibile anche negli spazi esterni, dotati di illuminazione. È inoltre disponibile un parcheggio privato coperto direttamente presso la struttura.</p>
+        </div>
+        <img src="media/gallery/24.jpg" loading="lazy" decoding="async" alt="Tavolo e ulivi nel cortile privato">
+      </section>
+      <section class="stay-panel" data-stay-panel aria-labelledby="stay-title-6">
+        <div class="stay-panel-copy">
+          <h2 id="stay-title-6">Ristorante e Pizzeria da Marco</h2>
+          <p>A poche decine di metri dalla casa, il 53040 Ristorante e Pizzeria da Marco, gestito dal proprietario, propone cucina italiana e toscana, pizze e specialità locali.</p>
+        </div>
+        <img src="media/gallery/16.jpg" loading="lazy" decoding="async" alt="Un calice di vino davanti al camino della casa">
+      </section>
+    <section class="contact" id="contatti" aria-labelledby="contact-title">
       <h2 id="contact-title">Contattaci</h2>
+      <p class="intro">Un soggiorno indipendente, con ambienti confortevoli, spazi esterni riservati e tutti i principali servizi per vivere al meglio una vacanza nel cuore della Toscana.</p>
       <a href="https://wa.me/393471893455">Prenota ora <span aria-hidden="true">↗</span></a>
     </section>
     <section class="gallery" id="galleria" aria-labelledby="gallery-title" hidden>
