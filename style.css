@@ -300,11 +300,23 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   padding: .3rem clamp(.55rem, 2.4vw, 2rem);
 }
 .site-logo {
+  position: relative;
+  display: block;
   flex: none;
-  padding: .3rem .1rem;
-  font: 800 clamp(1.45rem, 3vw, 2.15rem)/1 var(--serif);
-  letter-spacing: -.07em;
-  text-decoration: none;
+  width: clamp(5rem, 9.5vw, 7.25rem);
+  aspect-ratio: 885 / 468;
+  overflow: hidden;
+  border-radius: .2rem;
+}
+.site-logo img {
+  position: absolute;
+  top: calc(-100% * 96 / 468);
+  left: calc(-100% * 37 / 885);
+  display: block;
+  width: calc(100% * 960 / 885);
+  height: auto;
+  max-width: none;
+  filter: brightness(0) invert(1);
 }
 .header-links, .site-header nav, .social-links { display: flex; align-items: center; }
 .header-links { gap: clamp(.25rem, 2vw, 1.75rem); }
