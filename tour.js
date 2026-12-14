@@ -18,7 +18,7 @@ let playhead;
 let previousTarget;
 let lastTime;
 let direction = 1;
-let previousIndex = -1;
+
 let painted;
 let paintedIndex = -1;
 let lenis;
@@ -91,6 +91,21 @@ function smoothstep(value) {
   return t * t * (3 - 2 * t);
 }
 
+// Scroll positions map to source frames. Adjacent positions mark intentional cuts.
+const towardBedroom = [[18, 18], [30, 31], [31, 38], [40, 53], [41, 68], [53, 82],
+  [54, 109], [66, 123], [92, 156], [239, 239]];
+const towardHall = [[18, 18], [31, 31], [32, 103], [66, 123], [92, 156], [239, 239]];
+
+function sourceFrame(index) {
+  const local = index - 2 * framesPerClip;
+  if (local <= 18) return index;
+  const route = direction > 0 ? towardBedroom : towardHall;
+  const next = route.findIndex(([position]) => position >= local);
+  const [start, first] = route[next - 1];
+  const [end, last] = route[next];
+  return 2 * framesPerClip + Math.round(first + (last - first) * (local - start) / (end - start));
+}
+
 function update(time) {
   lenis?.raf(time);
   requestAnimationFrame(update);
@@ -104,7 +119,9 @@ function update(time) {
   const target = clamp(-bounds.top / span) * timelineEnd;
   const elapsed = Math.min(34, time - (lastTime ?? time));
   lastTime = time;
-  // A single playhead keeps the same spatial route when the scroll direction changes.
+  if (previousTarget !== undefined && Math.abs(target - previousTarget) > .12) {
+    direction = Math.sign(target - previousTarget);
+  }
   const distance = Math.abs(target - (playhead ?? target));
   const jumped = previousTarget !== undefined && Math.abs(target - previousTarget) > framesPerClip * .55;
   previousTarget = target;
@@ -117,30 +134,31 @@ function update(time) {
   }
   const chapter = Math.min(clips.length - 1, Math.floor(playhead / framesPerClip));
   const local = playhead - chapter * framesPerClip;
-  const progress = local / (framesPerClip - 1);
-  const incoming = chapter * framesPerClip + (motion.matches
-    ? [80, 99, 239][chapter]
-    : Math.min(framesPerClip - 1, Math.round(local)));
-
-  if (incoming !== previousIndex) direction = incoming < previousIndex ? -1 : 1;
-  previousIndex = incoming;
+  const position = chapter * framesPerClip + Math.min(framesPerClip - 1, Math.round(local));
+  const incoming = motion.matches
+    ? chapter * framesPerClip + [80, 99, 239][chapter]
+    : sourceFrame(position);
+  const progress = (incoming % framesPerClip) / (framesPerClip - 1);
   // Keep the frame under the playhead sharp, and warm the frames the gesture is moving toward.
   const offsets = motion.matches ? [0] : [0, 1, 2, -1, 3, 4, 6, 9, 13, 18, 24, -2, -5, -10, -20];
   for (const offset of offsets) {
     if (activeLoads >= 8) break;
-    const index = incoming + offset * direction;
-    if (index >= 0 && index <= timelineEnd) load(index);
+    const index = position + offset * direction;
+    if (index >= 0 && index <= timelineEnd) load(motion.matches ? incoming : sourceFrame(index));
   }
 
-  let near;
-  for (const [index, entry] of frames) {
-    if (!entry.image || Math.floor(index / framesPerClip) !== chapter) continue;
-    if (Math.abs(index - incoming) > 22) continue;
-    // A late download must not send the camera backward during a forward gesture.
-    if (!motion.matches && Math.floor(paintedIndex / framesPerClip) === chapter &&
-        (index - paintedIndex) * direction < 0) continue;
-    if ((index - incoming) * direction > 0) continue;
-    if (near === undefined || Math.abs(index - incoming) < Math.abs(near - incoming)) near = index;
+  let near = incoming;
+  if (!motion.matches && !frames.get(incoming)?.image) {
+    for (let offset = 1; offset <= 6; offset++) {
+      const candidate = position - offset * direction;
+      if (Math.floor(candidate / framesPerClip) !== chapter) break;
+      const frame = sourceFrame(candidate);
+      if (Math.abs(frame - incoming) > 22) break;
+      if (frames.get(frame)?.image) {
+        near = frame;
+        break;
+      }
+    }
   }
   const visible = frames.get(near)?.image;
   let widthMix = 0;
