@@ -65,7 +65,15 @@ h1, h2 { font-family: var(--serif); line-height: .96; letter-spacing: -.05em; }
   pointer-events: auto;
   text-decoration: none;
 }
-.caption { position: absolute; left: 8%; bottom: 15%; max-width: min(80%, 32rem); opacity: 0; }
+.caption {
+  position: absolute;
+  left: 8%;
+  bottom: max(15%, calc(4.5rem + env(safe-area-inset-bottom)));
+  max-width: min(84%, 34rem);
+  font-size: clamp(.875rem, .85vw, 1rem);
+  opacity: 0;
+}
+.caption > span { font-size: clamp(.95rem, 1vw, 1.125rem); font-weight: 500; }
 .caption::before { content: ""; display: block; width: 4rem; height: 1px; margin-bottom: 1rem; background: var(--brass); }
 .caption p + p { margin-top: .5rem; }
 .caption time { color: var(--brass); }
@@ -83,7 +91,7 @@ h1, h2 { font-family: var(--serif); line-height: .96; letter-spacing: -.05em; }
 @media (max-width: 40rem) {
   .hero { align-content: end; padding-bottom: 23svh; }
   .finale { align-content: end; padding-bottom: 16svh; }
-  .caption { bottom: 12%; }
+  .caption { bottom: max(12%, calc(4.5rem + env(safe-area-inset-bottom))); }
 }
 h1 span { display: block; font-size: .73em; margin-bottom: .14em; }
 .works-list li > span { font: clamp(1.3rem, 3vw, 2rem) var(--serif); letter-spacing: -.025em; text-transform: none; }
