@@ -1,0 +1,7 @@
+/* SVG geometry is identical across Safari, iOS, Android and desktop browsers. */
+.site-icon{display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex-shrink:0;overflow:visible;pointer-events:none;color:inherit}
+.site-icon path{fill:none}
+.circle-arrow .site-icon{width:1em;height:1em;vertical-align:0}
+.entry-divider .site-icon{width:.85em;height:.85em;vertical-align:0}
+.quote-mark .site-icon{width:.75em;height:.75em;vertical-align:0}
+.intro-line .site-icon{vertical-align:middle}

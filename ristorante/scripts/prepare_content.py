@@ -1,4 +1,6 @@
 from pathlib import Path
+from runpy import run_path
+apply_icons = run_path("scripts/site_icons.py")["apply_icons"]
 import re, json
 from urllib.parse import quote
 
@@ -40,7 +42,7 @@ if not all((menu_directory / name).is_file() for _,name in menus):
 else:
     menu_html += '<p class="menu-availability">Ogni menu si apre in una nuova scheda, in formato PDF.</p>'
 home = re.sub(r'<div class="menu-links(?: menu-pdfs)?">.*?</div>(?:<p class="menu-availability">.*?</p>)?', lambda _: menu_html, home, count=1)
-(root / 'index.html').write_text(home)
+(root / 'index.html').write_text(apply_icons(home, '../'))
 
 head = home.split('<body>')[0]
 header = re.search(r'<header class="header">.*?</header>',home,re.S).group()
@@ -55,5 +57,5 @@ for article in articles:
     page_footer=footer.replace('href="#inizio"','href="../../#inizio"')
     related=''.join('<a class="related-link" href="../'+a['slug']+'/">'+a['title']+' <span aria-hidden="true">↗</span></a>' for a in articles if a!=article)
     page=page_head+'<body class="article-page"><a class="skip" href="#contenuto">Vai al contenuto</a>'+page_header+'<main id="contenuto"><article class="article-layout section"><a class="line-link article-back" href="../../#novita">← Tutte le novità</a><div class="article-heading"><p class="eyebrow">News & Experience · '+article['category']+'</p><h1>'+article['title']+'</h1></div><div class="article-columns"><div class="article-body">'+article['body']+'<a class="line-link" href="../../#menu">Scopri i menu <span aria-hidden="true">↗</span></a></div><figure class="article-media"><video controls playsinline preload="metadata" aria-label="Video: '+article['title']+'" poster="https://www.53040.it/wp-content/uploads/2026/01/'+article['image']+'"><source src="https://www.53040.it/wp-content/uploads/2026/01/'+article['video']+'" type="video/mp4">Il tuo browser non supporta la riproduzione video.</video><figcaption>Dal nostro mondo · 53040 Da Marco</figcaption></figure></div></article><aside class="related section" aria-labelledby="related-title"><p class="eyebrow" id="related-title">Potrebbe interessarti anche</p><div>'+related+'</div></aside><section class="booking section"><p class="eyebrow">Vieni a provare la tua esperienza 53040 a Cetona</p><h2>In quanti <em>siete?</em></h2><p>Ti aspettiamo alla nostra tavola.</p><a class="button light" href="https://wa.me/393471893455?text=Vorrei%20prenotare%20un%20tavolo">Prenota su WhatsApp ↗</a></section></main>'+page_footer+mobile+'</body></html>'
-    (path/'index.html').write_text(page)
+    (path/'index.html').write_text(apply_icons(page, '../../../'))
 print('Created 3 article pages and 9 menu categories.')

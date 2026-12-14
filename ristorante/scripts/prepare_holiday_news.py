@@ -1,4 +1,6 @@
 from pathlib import Path
+from runpy import run_path
+apply_icons = run_path("scripts/site_icons.py")["apply_icons"]
 import re
 from urllib.parse import quote, unquote
 
@@ -20,7 +22,7 @@ else:
  home=home.replace('      <div class="news-grid">', '      '+block+'\n      <div class="news-grid">',1)
 home=re.sub(r'style\.css\?[^"\s]+','style.css?v=20261214-holidays',home)
 home=re.sub(r'app\.js\?[^"\s]+','app.js?v=20261214-holidays',home)
-(root/'index.html').write_text(home)
+(root/'index.html').write_text(apply_icons(home, '../'))
 head=home.split('<body>')[0]
 header=re.search(r'<header class="header">.*?</header>',home,re.S).group()
 footer=re.search(r'<footer>.*?</footer>',home,re.S).group()
@@ -35,5 +37,5 @@ for event in events:
  other=next(e for e in events if e!=event)
  related='<aside class="related section" aria-labelledby="related-title"><p class="eyebrow" id="related-title">Le altre occasioni per stare insieme</p><div><a class="related-link" href="../'+other['slug']+'/">'+other['title']+' <span aria-hidden="true">↗</span></a><a class="related-link" href="../../#novita">Tutte le novità <span aria-hidden="true">↗</span></a></div></aside>'
  page=page_head+'<body class="article-page"><a class="skip" href="#contenuto">Vai al contenuto</a>'+page_header+'<main id="contenuto"><article class="article-layout section"><a class="line-link article-back" href="../../#novita">← Tutte le novità</a><div class="article-heading"><p class="eyebrow">News & Experience · Festività</p><h1>'+event['title']+'</h1><p class="event-date"><time datetime="'+event['iso']+'">'+event['date']+'</time> · Cetona, Toscana</p></div><div class="article-columns"><div class="article-body"><p class="article-lead">'+event['intro']+'</p><p>'+event['body']+'</p><p>I menu si aprono in una nuova scheda. Per informazioni e prenotazioni, scrivici su WhatsApp o chiamaci al <a href="tel:+390578237066">0578 237066</a>.</p><a class="line-link" href="https://wa.me/393471893455?text=Vorrei%20informazioni%20per%20'+('Natale%202026' if event['kind']=='christmas' else 'Capodanno%202026')+'">Informazioni e prenotazioni <span aria-hidden="true">↗</span></a></div><div class="holiday-menu-panel '+event['kind']+'"><p class="eyebrow">'+event['date']+'</p><h2>Una festa.<br>Due <em>percorsi.</em></h2>'+pdfs+'</div></div></article>'+related+'</main>'+page_footer+mobile+'</body></html>'
- folder=root/'news'/event['slug'];folder.mkdir(parents=True,exist_ok=True);(folder/'index.html').write_text(page)
+ folder=root/'news'/event['slug'];folder.mkdir(parents=True,exist_ok=True);(folder/'index.html').write_text(apply_icons(page, '../../../'))
 print('Created Natale and Capodanno articles, four direct PDF links, and marked seasonal news cards.')
