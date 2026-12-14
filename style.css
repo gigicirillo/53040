@@ -432,3 +432,16 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   background: #f2d8af;
   color: #2a1c13;
 }
+
+.site-footer {
+  display: grid;
+  gap: .75rem;
+  padding: 2rem 6% calc(5.5rem + env(safe-area-inset-bottom));
+  border-top: 1px solid #fff3;
+  color: var(--ivory);
+  text-align: center;
+  font: .875rem/1.5 var(--sans);
+}
+.site-footer address { font-style: normal; font-weight: 600; }
+.site-footer a { color: inherit; text-underline-offset: .2em; }
+.site-footer p { margin: 0; }
