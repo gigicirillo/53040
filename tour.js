@@ -136,7 +136,7 @@ function update(time) {
   let widthMix = 0;
   if (stageWidth < stageHeight) {
     if (chapter === 1) widthMix = smoothstep((progress - .1) / .13) * smoothstep((.71 - progress) / .12);
-    if (chapter === 2) widthMix = smoothstep((progress - .07) / .1) * smoothstep((.41 - progress) / .11);
+    if (chapter === 2) widthMix = smoothstep((progress - .055) / .075) * smoothstep((.325 - progress) / .055);
   }
   if (visible && (painted?.image !== visible || painted.widthMix !== widthMix)) {
     paintedIndex = near;
