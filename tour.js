@@ -15,6 +15,7 @@ const clamp = (value, max = 1) => Math.min(max, Math.max(0, value));
 
 let captions = [];
 let playhead;
+let previousTarget;
 let lastTime;
 let direction = 1;
 let previousIndex = -1;
@@ -44,8 +45,12 @@ function load(index) {
         resolve(null);
       }
     };
-    image.onerror = () => resolve(null);
-    image.src = `frames/${clip}/frame_${number}.jpg`;
+    const source = `frames/${clip}/frame_${number}`;
+    image.onerror = () => {
+      image.onerror = () => resolve(null);
+      image.src = `${source}.jpg`;
+    };
+    image.src = `${source}.webp`;
   }).finally(() => activeLoads--);
   frames.set(index, entry);
   return entry.promise;
@@ -77,6 +82,7 @@ new ResizeObserver(() => {
   const ratio = Math.min(devicePixelRatio, 2, 1920 / Math.max(stageWidth, stageHeight));
   canvas.width = Math.round(stageWidth * ratio);
   canvas.height = Math.round(stageHeight * ratio);
+  context.imageSmoothingQuality = "medium";
   if (painted) paint(painted);
 }).observe(stage);
 
@@ -92,18 +98,22 @@ function update(time) {
   if (bounds.bottom <= 0 || bounds.top >= innerHeight) {
     lastTime = undefined;
     playhead = undefined;
+    previousTarget = undefined;
     return;
   }
   const target = clamp(-bounds.top / span) * timelineEnd;
-  const elapsed = Math.min(50, time - (lastTime ?? time));
+  const elapsed = Math.min(34, time - (lastTime ?? time));
   lastTime = time;
   // A single playhead keeps the same spatial route when the scroll direction changes.
   const distance = Math.abs(target - (playhead ?? target));
-  if (playhead === undefined || motion.matches || distance < .12) {
+  const jumped = previousTarget !== undefined && Math.abs(target - previousTarget) > framesPerClip * .55;
+  previousTarget = target;
+  if (playhead === undefined || motion.matches || jumped || distance < .12) {
     playhead = target;
   } else {
-    const response = 28 + Math.min(distance, 30) * .9;
-    playhead += (target - playhead) * (1 - Math.exp(-elapsed / response));
+    const response = 42 + Math.min(distance, 42);
+    const step = distance * (1 - Math.exp(-elapsed / response));
+    playhead += Math.sign(target - playhead) * Math.min(step, elapsed * .34);
   }
   const chapter = Math.min(clips.length - 1, Math.floor(playhead / framesPerClip));
   const local = playhead - chapter * framesPerClip;

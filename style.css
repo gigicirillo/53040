@@ -26,8 +26,9 @@ a:focus-visible { outline: 1px solid var(--ivory); outline-offset: .5rem; }
 .loader[hidden] { display: none; }
 progress { width: 7rem; height: 2px; accent-color: var(--brass); }
 .tour { position: relative; }
-.tour-entry-point { position: absolute; top: 41vh; top: 41svh; left: 0; }
-.chapter, .stage { height: 100vh; height: 100svh; }
+.tour-entry-point { position: absolute; top: 34vh; top: 34svh; left: 0; }
+.stage { height: 100vh; height: 100svh; }
+.chapter { height: 83vh; height: 83svh; }
 .stage { position: sticky; top: 0; overflow: hidden; isolation: isolate; margin-bottom: -100vh; margin-bottom: -100svh; }
 .stage { background: center / cover no-repeat url("frames/approach/frame_0001.jpg"); }
 canvas { opacity: 0; }

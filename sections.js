@@ -12,7 +12,7 @@
 
     const nearby = panels.find(panel => {
       const top = panel.getBoundingClientRect().top;
-      return top * direction > 2 && Math.abs(top) <= innerHeight * .23;
+      return top * direction > 2 && Math.abs(top) <= Math.min(96, innerHeight * .15);
     });
     if (!nearby) return;
 
