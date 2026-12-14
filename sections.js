@@ -17,6 +17,9 @@
     if (introBounds.top > 0 ||
         panels.at(-1).getBoundingClientRect().bottom < innerHeight - 2) return;
 
+    // A scroll that lands exactly on a panel has already reached its destination.
+    if (panels.some(panel => Math.abs(panel.getBoundingClientRect().top) <= 2)) return;
+
     // When the gesture carries out of the tour, give the introduction its own stop.
     const leavingTour = direction > 0 && from < introTop && from >= introTop - innerHeight * 1.65 &&
       introBounds.top < -2 && introBounds.bottom > -innerHeight * .3;
