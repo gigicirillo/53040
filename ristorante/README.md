@@ -15,7 +15,7 @@ Nessuna compilazione o dipendenza JavaScript. Compatibile con GitHub Pages nella
 - Menu mobile accessibile, galleria con dialog nativo e comandi da tastiera, supporto a movimento ridotto.
 - Ridotte ripetizioni, tag cloud e blocchi di parole chiave; nessun conteggio di recensioni statico.
 - I tre articoli sono importati in `news/<slug>/index.html`, con testo completo, video, collegamenti correlati e navigazione interna. I video e le immagini sono serviti dal sito originale.
-- La navigazione non contiene collegamenti alle vecchie pagine WordPress. I menu sono suddivisi in nove categorie. Il trasferimento dei PDF allegati non è riuscito: finché non vengono caricati in `menu/`, le categorie non generano collegamenti a file mancanti e rimane il contatto WhatsApp per consultare i menu.
+- La navigazione non contiene collegamenti alle vecchie pagine WordPress. I menu sono suddivisi in nove categorie. I nove PDF sono presenti in `menu/`: ogni categoria apre direttamente il relativo documento in una nuova scheda, con `target="_blank"` e `rel="noopener noreferrer"`.
 - `menu/manifest.json` definisce le nove associazioni tra categorie e PDF. Dopo il caricamento dei PDF, rieseguire lo script di preparazione per ottenere link diretti con `target="_blank"` e `rel="noopener noreferrer"`.
 - Il pulsante WhatsApp apre una richiesta di prenotazione: non invia messaggi e non conferma automaticamente un tavolo.
 
