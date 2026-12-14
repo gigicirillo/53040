@@ -341,10 +341,12 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .booking-actions {
   position: fixed;
   z-index: 3;
-  right: max(.85rem, env(safe-area-inset-right));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
   bottom: max(.85rem, env(safe-area-inset-bottom));
   max-width: calc(100% - 1.7rem);
-  justify-content: flex-end;
+  justify-content: center;
 }
 .booking-pin {
   display: flex;
@@ -398,4 +400,14 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
     padding-inline: .7rem;
     letter-spacing: .1em;
   }
+}
+
+.booking-actions .booking-primary, .house-details .contact-actions .booking-primary {
+  background: #e4c28e;
+  color: #2a1c13;
+  border-color: #e4c28e;
+}
+.booking-actions .booking-primary:hover, .house-details .contact-actions .booking-primary:hover {
+  background: #f2d8af;
+  color: #2a1c13;
 }

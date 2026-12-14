@@ -98,22 +98,24 @@ function update(time) {
   const elapsed = Math.min(50, time - (lastTime ?? time));
   lastTime = time;
   // A single playhead keeps the same spatial route when the scroll direction changes.
-  if (playhead === undefined || motion.matches || Math.abs(target - playhead) < .04) {
+  const distance = Math.abs(target - (playhead ?? target));
+  if (playhead === undefined || motion.matches || distance < .12) {
     playhead = target;
   } else {
-    playhead += (target - playhead) * (1 - Math.exp(-elapsed / 60));
+    const response = 28 + Math.min(distance, 30) * .9;
+    playhead += (target - playhead) * (1 - Math.exp(-elapsed / response));
   }
   const chapter = Math.min(clips.length - 1, Math.floor(playhead / framesPerClip));
   const local = playhead - chapter * framesPerClip;
   const progress = local / (framesPerClip - 1);
   const incoming = chapter * framesPerClip + (motion.matches
     ? [80, 99, 239][chapter]
-    : Math.floor(local));
+    : Math.min(framesPerClip - 1, Math.round(local)));
 
   if (incoming !== previousIndex) direction = incoming < previousIndex ? -1 : 1;
   previousIndex = incoming;
   // Keep the frame under the playhead sharp, and warm the frames the gesture is moving toward.
-  const offsets = motion.matches ? [0] : [0, 1, 2, 3, 5, 8, 12, 16, 22, -1, -3, -6, -12, -20];
+  const offsets = motion.matches ? [0] : [0, 1, 2, -1, 3, 4, 6, 9, 13, 18, 24, -2, -5, -10, -20];
   for (const offset of offsets) {
     if (activeLoads >= 8) break;
     const index = incoming + offset * direction;
