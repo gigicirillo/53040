@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Antipasti",
+    "file": "00_antipasti.pdf"
+  },
+  {
+    "label": "Primi",
+    "file": "01_primi.pdf"
+  },
+  {
+    "label": "Secondi",
+    "file": "02_secondi.pdf"
+  },
+  {
+    "label": "Contorni",
+    "file": "02b_contorni.pdf"
+  },
+  {
+    "label": "Burger",
+    "file": "03_burgher.pdf"
+  },
+  {
+    "label": "Pizze",
+    "file": "04_pizze.pdf"
+  },
+  {
+    "label": "Dolci",
+    "file": "05_dolci.pdf"
+  },
+  {
+    "label": "Vini",
+    "file": "06_vini.pdf"
+  },
+  {
+    "label": "Cocktail",
+    "file": "07_cocktail.pdf"
+  }
+]

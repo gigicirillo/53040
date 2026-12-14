@@ -33,12 +33,14 @@ gallery.forEach((button, index) => button.addEventListener('click', () => {
   showPhoto(index);
   dialog.showModal();
 }));
-dialog.querySelector('.close-lightbox').addEventListener('click', () => dialog.close());
-dialog.querySelectorAll('[data-direction]').forEach(button => button.addEventListener('click', () => showPhoto(currentPhoto + Number(button.dataset.direction))));
-dialog.addEventListener('keydown', event => {
+if (dialog) {
+  dialog.querySelector('.close-lightbox').addEventListener('click', () => dialog.close());
+  dialog.querySelectorAll('[data-direction]').forEach(button => button.addEventListener('click', () => showPhoto(currentPhoto + Number(button.dataset.direction))));
+  dialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
     showPhoto(currentPhoto + (event.key === 'ArrowRight' ? 1 : -1));
   }
-});
+  });
+}
 document.querySelector('#year').textContent = new Date().getFullYear();
