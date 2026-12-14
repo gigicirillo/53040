@@ -446,3 +446,20 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; }
 .site-footer a { color: inherit; text-underline-offset: .2em; }
 .site-footer p { margin: 0; }
+
+.partner-panel { scroll-margin-top: 4rem; }
+.partner-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: .8rem 1.2rem;
+  border: 1px solid currentColor;
+  border-radius: 100vw;
+  color: #59412c;
+  text-decoration: none;
+  font: 600 .95rem var(--sans);
+}
+.partner-link:hover { background: #59412c; color: #fff7eb; }
+@media (max-width: 25rem) {
+  .site-logo { width: 3.75rem; }
+  .site-header .social-links a { min-width: 25px; padding-inline: .2rem; }
+}
