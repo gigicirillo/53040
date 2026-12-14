@@ -52,7 +52,7 @@ canvas, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
   text-transform: uppercase;
 }
 h1, h2 { font-family: var(--serif); line-height: .96; letter-spacing: -.05em; }
-h1 { font-size: clamp(3.4rem, 11vw, 11rem); }
+.hero h1 { font-size: clamp(2.35rem, 7vw, 7rem); }
 .finale h2, .contact h2 { font-size: clamp(4rem, 14vw, 13rem); }
 .finale > p:last-child { font: clamp(.85rem, 2vw, 1.1rem) var(--mono); }
 .enter {

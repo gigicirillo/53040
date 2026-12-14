@@ -19,6 +19,7 @@ let lastTime;
 let direction = 1;
 let previousIndex = -1;
 let painted;
+let paintedIndex = -1;
 let lenis;
 let activeLoads = 0;
 let stageWidth = 0;
@@ -66,7 +67,7 @@ function paint({ image, widthMix }) {
     context.fillRect(0, 0, canvas.width, canvas.height);
   }
   drawImage(image, widthMix);
-  canvas.dataset.ready = '';
+  if (!canvas.hasAttribute('data-ready')) canvas.dataset.ready = '';
 }
 
 new ResizeObserver(() => {
@@ -100,7 +101,7 @@ function update(time) {
   if (playhead === undefined || motion.matches || Math.abs(target - playhead) < .04) {
     playhead = target;
   } else {
-    playhead += (target - playhead) * (1 - Math.exp(-elapsed / 28));
+    playhead += (target - playhead) * (1 - Math.exp(-elapsed / 60));
   }
   const chapter = Math.min(clips.length - 1, Math.floor(playhead / framesPerClip));
   const local = playhead - chapter * framesPerClip;
@@ -111,17 +112,24 @@ function update(time) {
 
   if (incoming !== previousIndex) direction = incoming < previousIndex ? -1 : 1;
   previousIndex = incoming;
-  const neighbors = motion.matches ? [0] : [0, 1, -1, 2 * direction, 3 * direction, 5 * direction, 8 * direction, 12 * direction, -2, 2, -4, 4, -8, 8];
-  const priorities = [...new Set(neighbors.map(offset => incoming + offset))];
-  for (const index of priorities) {
+  // Keep the frame under the playhead sharp, and warm the frames the gesture is moving toward.
+  const offsets = motion.matches ? [0] : [0, 1, 2, 3, 5, 8, 12, 16, 22, -1, -3, -6, -12, -20];
+  for (const offset of offsets) {
     if (activeLoads >= 8) break;
-    if (index >= 0 && index < clips.length * framesPerClip) load(index);
+    const index = incoming + offset * direction;
+    if (index >= 0 && index <= timelineEnd) load(index);
   }
 
-  const near = priorities.reduce((best, index) => {
-    if (Math.floor(index / framesPerClip) !== chapter || !frames.get(index)?.image) return best;
-    return best === undefined || Math.abs(index - incoming) < Math.abs(best - incoming) ? index : best;
-  }, undefined);
+  let near;
+  for (const [index, entry] of frames) {
+    if (!entry.image || Math.floor(index / framesPerClip) !== chapter) continue;
+    if (Math.abs(index - incoming) > 22) continue;
+    // A late download must not send the camera backward during a forward gesture.
+    if (!motion.matches && Math.floor(paintedIndex / framesPerClip) === chapter &&
+        (index - paintedIndex) * direction < 0) continue;
+    if ((index - incoming) * direction > 0) continue;
+    if (near === undefined || Math.abs(index - incoming) < Math.abs(near - incoming)) near = index;
+  }
   const visible = frames.get(near)?.image;
   let widthMix = 0;
   if (stageWidth < stageHeight) {
@@ -129,12 +137,13 @@ function update(time) {
     if (chapter === 2) widthMix = smoothstep((progress - .07) / .1) * smoothstep((.41 - progress) / .11);
   }
   if (visible && (painted?.image !== visible || painted.widthMix !== widthMix)) {
+    paintedIndex = near;
     painted = { image: visible, widthMix };
     paint(painted);
   }
 
   for (const [index, entry] of frames) {
-    if (Math.abs(index - incoming) > 24 &&
+    if (Math.abs(index - incoming) > 30 &&
         index % framesPerClip !== 0 && entry.image) frames.delete(index);
   }
 
@@ -185,7 +194,11 @@ async function start() {
   }));
   loader.hidden = true;
   hero.dataset.ready = '';
-  if (opening[0]) paint({ image: opening[0], widthMix: 0 });
+  if (opening[0]) {
+    paintedIndex = 0;
+    painted = { image: opening[0], widthMix: 0 };
+    paint(painted);
+  }
   if (!window.Lenis) {
     await new Promise(resolve => {
       const fallback = document.createElement('script');
