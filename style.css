@@ -332,11 +332,21 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 }
 .social-links { border-inline-start: 1px solid #fff4; }
 .site-header a:hover, .booking-pin:hover { color: #f0cb8b; }
-.booking-pin {
+.booking-actions, .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.contact-actions { justify-content: center; }
+.booking-actions {
   position: fixed;
   z-index: 3;
   right: max(.85rem, env(safe-area-inset-right));
   bottom: max(.85rem, env(safe-area-inset-bottom));
+  max-width: calc(100% - 1.7rem);
+  justify-content: flex-end;
+}
+.booking-pin {
   display: flex;
   gap: .45rem;
   align-items: center;
@@ -344,6 +354,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   padding: .6rem 1rem;
   text-decoration: none;
   font: .78rem var(--mono);
+  white-space: nowrap;
 }
 .stay-panel {
   display: grid;
@@ -381,4 +392,10 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .stay-panel-copy { padding-top: .9rem; padding-bottom: 4.2rem; }
   .stay-panel-copy h2 { font-size: clamp(2.15rem, 8vw, 2.6rem); }
   .stay-panel-copy p:not(.eyebrow) { font-size: .98rem; line-height: 1.5; }
+}
+@media (max-width: 25rem) {
+  .house-details .contact-actions a {
+    padding-inline: .7rem;
+    letter-spacing: .1em;
+  }
 }
