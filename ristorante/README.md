@@ -1,5 +1,13 @@
 # 53040 · Ristorante e Pizzeria da Marco
 
+## News delle festività 2026
+
+Le pagine `news/natale-2026/` e `news/capodanno-2026/` aprono i rispettivi PDF classico e vegan dalla cartella `news/Festivita/`, in una nuova scheda. I file originali e i loro nomi sono conservati.
+
+Le due schede in homepage sono racchiuse tra `holiday-news:start` e `holiday-news:end`. La visibilità scade il 1° gennaio 2027 alle 00:00 in Italia (`2027-01-01T00:00:00+01:00`); lo script applica la scadenza anche ai visitatori in altri fusi orari e alle schede già aperte. Le pagine e i PDF restano in archivio. Un’attività programmata provvederà inoltre a commentare il blocco stagionale nel sorgente, preservando il resto delle news.
+
+Per preparare o aggiornare queste due pagine: `python3 ristorante/scripts/prepare_holiday_news.py`. Lo script conserva i collegamenti ai menu ordinari.
+
 Restyling statico della pagina ristorante di 53040.it, realizzato il 14 dicembre 2026. Questa cartella è indipendente dalla Boutique House presente nella radice del repository.
 
 ## Anteprima

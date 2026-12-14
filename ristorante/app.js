@@ -44,3 +44,14 @@ if (dialog) {
   });
 }
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Seasonal news expires at midnight in Italy, independently of the visitor's timezone.
+function updateSeasonalNews(now = Date.now()) {
+  document.querySelectorAll('.holiday-news[data-expires]').forEach(section => {
+    const expires = Date.parse(section.dataset.expires);
+    section.hidden = Number.isFinite(expires) && now >= expires;
+  });
+}
+updateSeasonalNews();
+setInterval(updateSeasonalNews, 60000);
+document.addEventListener('visibilitychange', () => updateSeasonalNews());
