@@ -9,7 +9,7 @@
 .experience-image{filter:brightness(1)}
 .experience:before{background:#090f0b;opacity:.66;transition:opacity .65s ease}
 .experience-copy{position:relative;isolation:isolate;text-shadow:0 2px 18px #0009}
-.experience-copy:before{content:'';position:absolute;inset:-22px -26px;z-index:-1;background:rgba(15,24,18,.80);border:1px solid #ffffff3d;border-radius:4px;box-shadow:0 16px 50px #0003;-webkit-backdrop-filter:blur(20px) saturate(115%);backdrop-filter:blur(20px) saturate(115%);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.experience-copy:before{content:'';position:absolute;inset:-22px -26px;z-index:-1;background:rgba(15,24,18,.80);border:1px solid #ffffff3d;border-radius:4px;box-shadow:0 16px 50px #0003;-webkit-backdrop-filter:blur(20px) saturate(115%);backdrop-filter:blur(20px) saturate(115%);opacity:1;transition:opacity .45s ease;pointer-events:none}
 .experience-description{color:#f6f1e7eb}
 .experience-topline{color:#fff}
 .experience-topline span:first-child{color:#e0cba2}
