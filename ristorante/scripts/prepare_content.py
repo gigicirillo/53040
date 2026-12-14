@@ -1,5 +1,6 @@
 from pathlib import Path
 import re, json
+from urllib.parse import quote
 
 root = Path('ristorante')
 home = (root / 'index.html').read_text()
@@ -30,7 +31,7 @@ menu_directory.mkdir(exist_ok=True)
 menu_items = []
 for label, name in menus:
     if (menu_directory / name).is_file():
-        menu_items.append(f'<a href="menu/{name}" target="_blank" rel="noopener noreferrer" aria-label="{label}: apri il PDF in una nuova scheda">{label}<span class="pdf-label">PDF ↗</span></a>')
+        menu_items.append(f'<a href="pdf.html?file={quote("menu/" + name, safe="")}&amp;title={quote(label)}" target="_blank" rel="noopener noreferrer" aria-label="{label}: apri il PDF in una nuova scheda">{label}<span class="pdf-label">PDF ↗</span></a>')
     else:
         menu_items.append(f'<span class="menu-category">{label}</span>')
 menu_html = '<div class="menu-links menu-pdfs">' + ''.join(menu_items) + '</div>'
