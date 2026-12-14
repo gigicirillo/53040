@@ -463,3 +463,15 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .site-logo { width: 3.75rem; }
   .site-header .social-links a { min-width: 25px; padding-inline: .2rem; }
 }
+
+/* Keep the opening paragraph above the photo on narrow screens. */
+@media (max-width: 46rem) {
+  #soggiorno {
+    grid-template-rows: auto minmax(12rem, 34svh);
+  }
+  #soggiorno > .stay-panel-copy {
+    padding-top: 5rem;
+    padding-bottom: 1.5rem;
+  }
+  #soggiorno > img { order: 0; }
+}

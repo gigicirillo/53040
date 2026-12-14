@@ -15,13 +15,17 @@
     // Handle this link here so Lenis and native fragment navigation cannot compete.
     event.stopPropagation();
     if (location.hash !== introLink.hash) history.pushState(null, '', introLink.hash);
+    clearTimeout(settleTimer);
+    const finish = () => {
+      settledY = window.scrollY;
+      intro.focus({ preventScroll: true });
+    };
     if (lenis) {
-      lenis.scrollTo(intro, { immediate: true, force: true });
+      lenis.scrollTo(intro, { duration: .75, lock: true, force: true, onComplete: finish });
     } else {
-      intro.scrollIntoView({ block: 'start', behavior: 'instant' });
+      intro.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
+      intro.focus({ preventScroll: true });
     }
-    settledY = window.scrollY;
-    intro.focus({ preventScroll: true });
   });
 
   function alignPanel() {
