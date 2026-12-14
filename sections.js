@@ -6,12 +6,29 @@
   let settledY = previousY;
   let settleTimer;
 
+  const intro = panels[0];
+  const introLink = document.querySelector('.finale-link');
+  introLink.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    // Handle this link here so Lenis and native fragment navigation cannot compete.
+    event.stopPropagation();
+    if (location.hash !== introLink.hash) history.pushState(null, '', introLink.hash);
+    if (lenis) {
+      lenis.scrollTo(intro, { immediate: true, force: true });
+    } else {
+      intro.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    settledY = window.scrollY;
+    intro.focus({ preventScroll: true });
+  });
+
   function alignPanel() {
     const from = settledY;
     settledY = window.scrollY;
     if (motion.matches || viewer.open || direction === 0) return;
 
-    const intro = panels[0];
     const introBounds = intro.getBoundingClientRect();
     const introTop = introBounds.top + settledY;
     if (introBounds.top > 0 ||
