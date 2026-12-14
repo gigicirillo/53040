@@ -161,7 +161,9 @@ function update(time) {
 
   hero.style.opacity = clamp(1 - playhead / 116);
   enter.inert = playhead > 96;
-  finale.style.opacity = smoothstep((playhead - (timelineEnd - 59)) / 35);
+  const finaleOpacity = smoothstep((playhead - (timelineEnd - 59)) / 35);
+  finale.style.opacity = finaleOpacity;
+  finale.inert = finaleOpacity < .9;
   const shownProgress = !motion.matches && near !== undefined
     ? (near % framesPerClip) / (framesPerClip - 1)
     : progress;

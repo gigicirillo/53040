@@ -3,14 +3,24 @@
   const viewer = document.querySelector('.photo-viewer');
   let previousY = window.scrollY;
   let direction = 0;
+  let settledY = previousY;
   let settleTimer;
 
   function alignPanel() {
+    const from = settledY;
+    settledY = window.scrollY;
     if (motion.matches || viewer.open || direction === 0) return;
-    if (panels[0].getBoundingClientRect().top > 0 ||
+
+    const intro = panels[0];
+    const introBounds = intro.getBoundingClientRect();
+    const introTop = introBounds.top + settledY;
+    if (introBounds.top > 0 ||
         panels.at(-1).getBoundingClientRect().bottom < innerHeight - 2) return;
 
-    const nearby = panels.find(panel => {
+    // When the gesture carries out of the tour, give the introduction its own stop.
+    const leavingTour = direction > 0 && from < introTop && from >= introTop - innerHeight * 1.65 &&
+      introBounds.top < -2 && introBounds.bottom > -innerHeight * .3;
+    const nearby = leavingTour ? intro : panels.find(panel => {
       const top = panel.getBoundingClientRect().top;
       return top * direction > 2 && Math.abs(top) <= Math.min(96, innerHeight * .15);
     });

@@ -5,6 +5,7 @@
   --brass: #a98963;
   --serif: "Playfair Display", Georgia, serif;
   --mono: "DM Mono", monospace;
+  --sans: "DM Sans", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--black); color: var(--ivory); }
@@ -55,7 +56,18 @@ canvas, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 h1, h2 { font-family: var(--serif); line-height: .96; letter-spacing: -.05em; }
 .hero h1 { font-size: clamp(2.35rem, 7vw, 7rem); }
 .finale h2, .contact h2 { font-size: clamp(4rem, 14vw, 13rem); }
-.finale > p:last-child { font: clamp(.85rem, 2vw, 1.1rem) var(--mono); }
+.finale > p:not(.eyebrow) { font: clamp(.9rem, 2vw, 1.1rem) var(--sans); }
+.finale-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  font: 600 .9rem var(--sans);
+  text-decoration: none;
+  pointer-events: auto;
+}
+.finale[inert] .finale-link { pointer-events: none; }
 .enter {
   position: absolute;
   bottom: 8%;
@@ -70,10 +82,10 @@ h1, h2 { font-family: var(--serif); line-height: .96; letter-spacing: -.05em; }
   left: 8%;
   bottom: max(15%, calc(4.5rem + env(safe-area-inset-bottom)));
   max-width: min(84%, 34rem);
-  font-size: clamp(.875rem, .85vw, 1rem);
+  font: clamp(.9rem, .9vw, 1.0625rem)/1.5 var(--sans);
   opacity: 0;
 }
-.caption > span { font-size: clamp(.95rem, 1vw, 1.125rem); font-weight: 500; }
+.caption > span { font-size: clamp(1rem, 1.1vw, 1.25rem); font-weight: 700; letter-spacing: .08em; }
 .caption::before { content: ""; display: block; width: 4rem; height: 1px; margin-bottom: 1rem; background: var(--brass); }
 .caption p + p { margin-top: .5rem; }
 .caption time { color: var(--brass); }
@@ -336,7 +348,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   align-items: center;
   justify-content: center;
   padding-inline: clamp(.25rem, 1.2vw, .85rem);
-  font: clamp(.64rem, 1.6vw, .88rem) var(--mono);
+  font: 600 clamp(.7rem, 1.6vw, .95rem) var(--sans);
   text-decoration: none;
 }
 .social-links { border-inline-start: 1px solid #fff4; }
