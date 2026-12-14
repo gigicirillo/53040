@@ -164,12 +164,11 @@ function update(time) {
   const finaleOpacity = smoothstep((playhead - (timelineEnd - 59)) / 35);
   finale.style.opacity = finaleOpacity;
   finale.inert = finaleOpacity < .9;
-  const shownProgress = !motion.matches && near !== undefined
-    ? (near % framesPerClip) / (framesPerClip - 1)
-    : progress;
-  for (const { element, start, end } of captions) {
-    element.style.opacity = chapter === 1
-      ? smoothstep(Math.min(shownProgress - start, end - shownProgress) / .07)
+  const shownClip = clips[Math.floor(paintedIndex / framesPerClip)];
+  const shownProgress = (paintedIndex % framesPerClip) / (framesPerClip - 1);
+  for (const { element, clip, start, end } of captions) {
+    element.style.opacity = shownClip === clip
+      ? smoothstep(Math.min(shownProgress - start, end - shownProgress) / .04)
       : 0;
   }
 }

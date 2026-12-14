@@ -1,8 +1,18 @@
 [
   {
+    "name": "Il salotto",
+    "caption": "Un divano letto matrimoniale, la Smart TV e il camino acceso per le serate in casa.",
+    "cue": {
+      "clip": "approach",
+      "start": 0.49,
+      "end": 1.02
+    }
+  },
+  {
     "name": "La cucina",
     "caption": "Completamente attrezzata, con cantina refrigerata e carta dei vini.",
     "cue": {
+      "clip": "walk",
       "start": 0.04,
       "end": 0.38
     }
@@ -11,8 +21,27 @@
     "name": "Il cortile degli ulivi",
     "caption": "Uno spazio privato e recintato, con gazebo e illuminazione esterna.",
     "cue": {
+      "clip": "walk",
       "start": 0.4,
       "end": 0.7
+    }
+  },
+  {
+    "name": "La scala e il corridoio",
+    "caption": "Piccoli punti luce illuminano i gradini in pietra che portano al corridoio.",
+    "cue": {
+      "clip": "walk",
+      "start": 0.745,
+      "end": 1.02
+    }
+  },
+  {
+    "name": "Il bagno",
+    "caption": "Una doccia in vetro con piastrelle verde scuro e uno specchio rotondo sopra il lavabo.",
+    "cue": {
+      "clip": "so-chic",
+      "start": 0.128,
+      "end": 0.323
     }
   }
 ]
