@@ -31,3 +31,22 @@
   font-size: .95rem;
 }
 .boutique-feature .boutique-feature-link:hover { background: #4a503d; }
+
+/* Social channels share the Boutique House's compact vector style. */
+.header{gap:24px}.header nav{gap:22px}
+.header-social{display:flex;align-items:center;flex-shrink:0;border-left:1px solid #fff4;padding-left:12px}
+.header-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:inherit}
+.header-social svg{display:block;flex:none;width:20px;height:20px}
+.header-social a:hover{color:#f0cb8b}
+@media(min-width:1101px) and (max-width:1300px){.header{gap:14px}.header nav{gap:14px;font-size:11px}.header-social{padding-left:6px}.header-social a{width:36px}.header-book{padding:10px 12px;gap:14px}}
+@media(max-width:1100px){
+ .header{height:80px;padding:0 5%;gap:12px;justify-content:space-between}
+ .brand{width:120px}.brand img{height:44px}.header-book{display:none}
+ .header-social{margin-left:auto;padding-left:0;border-left:0;order:2}
+ .nav-toggle{display:flex;align-items:center;gap:12px;color:white;background:none;border:0;font-size:12px;padding:10px 0;order:3}
+ .nav-toggle span{font-size:19px}
+ .header nav{display:none;position:absolute;top:80px;left:0;right:0;background:var(--ink);padding:25px 6% 32px;margin:0;font-size:17px;border-bottom:1px solid #ffffff30}
+ .header nav.open{display:flex;flex-direction:column;gap:5px}.header nav a{padding:10px 0}
+ html{scroll-padding-top:100px}
+}
+@media(max-width:380px){.header{padding:0 4%;gap:4px}.brand{width:90px}.nav-toggle{gap:6px;font-size:11px}.header-social svg{width:18px;height:18px}}
