@@ -1,0 +1,33 @@
+/* Boutique House: the restaurant's full-width header in the house palette. */
+html{scroll-padding-top:104px}
+.site-header.house-header{top:0;left:0;right:0;transform:none;width:100%;height:94px;padding:0 4.2%;gap:24px;z-index:10;border:0;border-bottom:1px solid #c9bcaa;border-radius:0;background:rgba(240,234,223,.97);color:#362d25;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.house-header .site-logo{width:110px}
+.house-header .site-logo img{filter:brightness(0) saturate(100%)}
+.house-header .header-links{margin-left:auto;gap:24px}
+.house-header nav{gap:28px}
+.site-header.house-header nav a{position:relative;padding:8px 0;font:400 13px/1.7 var(--sans)}
+.house-header nav a:after{content:'';position:absolute;left:0;bottom:2px;width:0;height:1px;background:currentColor;transition:width .25s}
+.house-header nav a:hover:after{width:100%}
+.house-header .social-links{border-left:1px solid #59412c40;padding-left:12px}
+.site-header.house-header .social-links a{width:44px;height:44px;padding:0;min-width:0}
+.house-header .social-links svg{display:block;width:20px;height:20px;flex:none}
+.site-header.house-header .house-header-book{display:inline-flex;gap:25px;padding:10px 20px;min-height:44px;border:1px solid #59412c80;font:400 12px/1.7 var(--sans);white-space:nowrap}
+.site-header.house-header a:hover{color:#8a613d}
+.site-header.house-header .house-header-book:hover{background:#59412c0d}
+.house-header a:focus-visible,.house-nav-toggle:focus-visible{outline:2px solid #8a613d;outline-offset:4px}
+.house-nav-toggle{display:none}
+@media(max-width:1100px){
+ html{scroll-padding-top:100px}
+ .site-header.house-header{height:80px;padding:0 5%;gap:12px}
+ .house-header .site-logo{width:100px}
+ .house-header .header-links{display:contents}
+ .house-header .social-links{order:2;margin-left:auto;border:0;padding:0}
+ .house-header .house-nav-toggle{display:inline-flex;order:3;gap:12px;align-items:center;padding:10px 0;background:none;border:0;color:inherit;font:400 12px var(--sans);cursor:pointer}
+ .site-header.house-header .house-header-book{display:none}
+ .house-header nav{display:none;position:absolute;top:80px;left:0;right:0;margin:0;padding:25px 6% 32px;background:#f0eadf;border-bottom:1px solid #c9bcaa}
+ .house-header nav.open{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+ .site-header.house-header nav a{justify-content:flex-start;padding:10px 0;font-size:17px}
+ .house-header nav a:after{display:none}
+}
+@media(max-width:380px){.site-header.house-header{padding:0 4%;gap:8px}.house-header .site-logo{width:90px}.house-header .house-nav-toggle{gap:6px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.house-header nav a:after{transition:none}}

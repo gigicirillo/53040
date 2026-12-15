@@ -14,31 +14,33 @@
   <script defer src="tour.js"></script>
   <script defer src="gallery.js"></script>
   <script defer src="sections.js?v=stay-copy"></script>
-<link rel="stylesheet" href="icons.css?v=20261214-svg"></head>
+<link rel="stylesheet" href="icons.css?v=20261214-svg"><link rel="stylesheet" href="house-header.css?v=20261215"><script defer src="house-header.js?v=20261215"></script></head>
 <body>
   <div class="loader" role="status" hidden>
     <span>53040</span>
     <progress max="100" value="0" aria-label="Caricamento del tour"></progress>
     <span class="percentage" aria-hidden="true">0%</span>
   </div>
-  <header class="site-header glass">
+  <header class="site-header house-header">
     <a class="site-logo" href="#tour" aria-label="53040 Boutique House Da Marco, torna all’inizio"><img src="media/53040-logo.png" width="960" height="664" alt=""></a>
+    <button class="house-nav-toggle" type="button" aria-expanded="false" aria-controls="house-navigation">Menu <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="header-links">
-      <nav aria-label="Menu principale">
+      <nav id="house-navigation" aria-label="Menu principale">
         <a href="#tour">Tour</a>
         <a href="#camera-e-salotto">Soggiorno</a>
         <a href="#galleria">Galleria</a>
         <a href="#ristorante">Ristorante</a>
       </nav>
-      <div class="social-links">
-        <a href="https://www.instagram.com/53040.boutiquehouse/" aria-label="Instagram di 53040 Boutique House">
+      <div class="social-links" role="group" aria-label="Canali social della Boutique House">
+        <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/53040.boutiquehouse/" aria-label="Instagram di 53040 Boutique House">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://www.facebook.com/profile.php?id=61596478221511&amp;locale=it_IT" aria-label="Facebook di 53040 Boutique House">
+        <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=61596478221511&amp;locale=it_IT" aria-label="Facebook di 53040 Boutique House">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.5-.1-2.4 0-4 1.5-4 4.1V10H8v3h2.8v8H14Z"/></svg>
         </a>
       </div>
     </div>
+    <a class="house-header-book" href="https://bol.mainapps.com/step1/all-geographicarea/all-typology/nodate-nodate/2/nc/?apikey=QX63L0bv5e" target="_blank" rel="noopener noreferrer">Prenota ora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
   </header>
   <div class="booking-actions">
     <a class="booking-pin glass" href="https://wa.me/393471893455" aria-label="Contattaci su WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="site-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7A8.5 8.5 0 0 1 8 19.2L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 8.2c-.9.3-1 1.4-.5 2.5a8.8 8.8 0 0 0 4.8 4.6c1 .4 2 .3 2.5-.6l.3-.7-2.2-1.1-.7.8c-1.6-.6-2.8-1.8-3.4-3.3l.7-.7-1-2Z"/></svg> Contattaci</a>
