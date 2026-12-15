@@ -7,7 +7,7 @@
     [13, 'La lampada ad arco in ottone accanto al divano'],
     [16, 'Un calice di vino davanti al camino'],
     [18, 'Il fuoco acceso e il tavolino in ottone'],
-    [24, 'Il cortile privato con tavolo e ulivi'],
+    [24, 'Il giardino privato con tavolo e ulivi'],
     [11, 'Il disimpegno con applique e apertura sulla cucina'],
     [20, 'La luce del disimpegno e le tende del soggiorno'],
     [14, 'La scala in pietra illuminata'],
@@ -32,7 +32,7 @@
   const dialog = document.querySelector('.photo-viewer');
   const filmstrip = dialog.querySelector('.viewer-filmstrip');
   const openAll = gallery.querySelector('.gallery-open');
-  const featured = new Map([[19, 'Salotto'], [26, 'Camera'], [24, 'Cortile']]);
+  const featured = new Map([[19, 'Salotto'], [26, 'Camera'], [24, 'Giardino']]);
   const stage = dialog.querySelector('.viewer-stage');
   const image = stage.querySelector('img');
   const count = dialog.querySelector('.viewer-count');
