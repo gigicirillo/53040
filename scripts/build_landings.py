@@ -170,6 +170,8 @@ def render(page):
     return '<!doctype html><html lang="it">' + head(page['seoTitle'], page['description'], url(page), page['image'], schema(page)) + f'<body class="landing-page {"house" if house else "restaurant"}">' + body + '</body></html>\n'
 
 def write(path, content):
+    if str(path).endswith('.html') and '/stat/visit.js' not in content:
+        content = content.replace('</head>', '<script type="module" src="/stat/visit.js"></script></head>', 1)
     destination = ROOT / path
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(content, encoding='utf-8')
