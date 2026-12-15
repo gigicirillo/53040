@@ -53,6 +53,7 @@ for article in articles:
     page_head=re.sub(r'<title>.*?</title>', '<title>'+article['title']+' · 53040 Da Marco</title>',head)
     page_head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+re.sub('<[^>]+>','',article['body']).replace('"','&quot;')[:155]+'">',page_head)
     page_head=page_head.replace('href="style.css','href="../../style.css').replace('src="app.js','src="../../app.js')
+    page_head=page_head.replace('href="hero-news.css', 'href="../../hero-news.css').replace('src="hero-news.js', 'src="../../hero-news.js')
     page_header=re.sub(r'href="#([^" ]+)"',r'href="../../#\1"',header)
     page_footer=footer.replace('href="#inizio"','href="../../#inizio"')
     related=''.join('<a class="related-link" href="../'+a['slug']+'/">'+a['title']+' <span aria-hidden="true">↗</span></a>' for a in articles if a!=article)
