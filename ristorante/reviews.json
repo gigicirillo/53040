@@ -1,0 +1,38 @@
+{
+  "source": "Google, tramite il widget Trustindex già pubblicato sul sito del ristorante",
+  "sourceUrl": "https://www.53040.it/53040-ristorante-pizzeria-da-marco-a-cetona/",
+  "importedAt": "2026-12-15",
+  "mode": "snapshot",
+  "reviews": [
+    {
+      "author": "Gaiamaria Conti",
+      "rating": 5,
+      "text": "Consigliamo vivamente questo ristorante. Gli ingredienti sono di prima scelta, Marco è gentilissimo, la cuoca è formidabile e sa rielaborare e innovare i migliori piatti della tradizione toscana e umbra. Abbiamo mangiato i pastrignocchi all'aglione, i calamari, la ricciola. Tutto appetitoso. Come dolce, abbiamo avuto la pasta frolla alla banana e la mela ripiena al profumo di salvia. Squisiti e un po' sorprendenti.",
+      "publishedAt": "2025-11-25"
+    },
+    {
+      "author": "nico spiti",
+      "rating": 5,
+      "text": "Bella esperienza…cibo buonissimo, materie prime di qualità, locale ben curato e super cordialità del proprietario…",
+      "publishedAt": "2025-11-25"
+    },
+    {
+      "author": "dario brachi",
+      "rating": 5,
+      "text": "Ottimo bistrot moderno e curato, che fa da contorno ai buonissimi e vari piatti dello chef e dalla bella e simpatica presenza dell’”oste”. Da provare e riprovare più volte!!",
+      "publishedAt": "2025-11-24"
+    },
+    {
+      "author": "angela caporaletti",
+      "rating": 5,
+      "text": "Un ristorante accogliente pulito e con  dei piatti eccezionali che deliziano il palato …carne ottima … ampia scelta di vini e varietà di piatti vegetariani e x celiaci… consigliatissimo!!!    … MARCO\nE SARA DUE RAGAZZI SPLENDIDI…❤️",
+      "publishedAt": "2025-11-24"
+    },
+    {
+      "author": "Robert Trongone",
+      "rating": 5,
+      "text": "Marco is an excellent host. He offers a culinary experience not just a meal. His menu offers an incredible diversity to satisfy every visitor. Not only are the menu options perfectly paired but Marco personally recommends a wine that pairs well with each selection. I would be remiss if I didn’t mention the gelato! I have travelled all of Italy and own a home there. His gelato is hands down the absolute best I’ve ever had. If you are looking for an experience off the beaten path, try 53040 in Cetona, Italy. The setting in this ancient village in the background accents the experience with a flair of Italian culture and truly Tuscan cuisine!",
+      "publishedAt": "2025-10-06"
+    }
+  ]
+}

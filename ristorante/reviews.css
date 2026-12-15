@@ -1,0 +1,23 @@
+.guest-reviews[hidden],.guest-reviews [hidden]{display:none!important}
+.guest-reviews{max-width:860px;margin:36px auto 28px;padding:28px 34px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.guest-review{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.guest-review-rating{font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--olive)}
+.guest-review blockquote{margin:18px 0 12px;width:100%}
+.guest-review-text{font:400 clamp(22px,2.1vw,29px)/1.45 var(--serif);letter-spacing:-.01em;color:var(--ink);white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.guest-review.expanded .guest-review-text,.guest-review.has-short-text .guest-review-text{display:block;-webkit-line-clamp:unset;overflow:visible}
+.guest-reviews button{color:var(--ink);background:none;border:0}
+.guest-review-more{padding:6px 12px;font-size:10px;text-decoration:underline;text-underline-offset:4px}
+.guest-review-byline{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:12px;font-size:10px;color:var(--muted)}
+.guest-review-author{font-weight:500;color:var(--ink)}
+.guest-reviews-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.guest-reviews-count{font-size:9px;letter-spacing:.12em;color:var(--muted);min-width:52px;text-align:left}
+.guest-reviews-controls{display:flex;gap:4px}
+.guest-reviews-controls button{width:44px;height:44px;border:1px solid var(--line);display:inline-flex;justify-content:center;align-items:center}
+.guest-reviews-controls button:hover{background:var(--sand)}
+.guest-reviews-controls svg{width:17px;height:17px;display:block}
+.guest-reviews-dots{display:flex;gap:1px}
+.guest-reviews-dots button{width:25px;height:44px;display:flex;align-items:center;justify-content:center;padding:0}
+.guest-reviews-dots button:before{content:'';width:4px;height:4px;border-radius:50%;background:#c2bfb2}
+.guest-reviews-dots button[aria-current=true]:before{width:6px;height:6px;background:var(--olive)}
+.guest-reviews-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){.guest-reviews{padding:24px 0 18px;margin:28px auto 24px}.guest-review{min-height:250px}.guest-review-text{font-size:25px;line-height:1.4;-webkit-line-clamp:5}.guest-reviews-bar{gap:4px}.guest-reviews-controls{gap:3px}.guest-reviews-dots button{width:20px}.guest-reviews-count{min-width:44px;font-size:8px}.guest-review-byline{font-size:9px}}
