@@ -34,6 +34,7 @@ for event in events:
  page_head=page_head.replace('href="hero-news.css', 'href="../../hero-news.css').replace('src="hero-news.js', 'src="../../hero-news.js')
  page_head=page_head.replace('href="reviews.css', 'href="../../reviews.css').replace('src="reviews.js', 'src="../../reviews.js')
  page_header=re.sub(r'href="#([^" ]+)"',r'href="../../#\1"',header)
+ page_header=page_header.replace('src="../media/', 'src="../../../media/')
  page_footer=footer.replace('href="#inizio"','href="../../#inizio"')
  pdfs=''.join('<a class="holiday-pdf" href="../../pdf.html?file='+quote("news/Festivita/"+unquote(filename),safe="")+'&amp;title='+quote(label)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+': apri il PDF in una nuova scheda"><span>'+label+'</span><small>Apri PDF ↗</small></a>' for label,filename in event['pdfs'])
  other=next(e for e in events if e!=event)
