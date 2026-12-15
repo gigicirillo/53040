@@ -3,7 +3,7 @@
 .guest-review{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .guest-review-rating{font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--olive)}
 .guest-review blockquote{margin:18px 0 12px;width:100%}
-.guest-review-text{font:400 clamp(22px,2.1vw,29px)/1.45 var(--serif);letter-spacing:-.01em;color:var(--ink);white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.guest-review-text{font:400 clamp(18px,1.6vw,21px)/1.7 var(--sans);letter-spacing:0;color:var(--ink);white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .guest-review.expanded .guest-review-text,.guest-review.has-short-text .guest-review-text{display:block;-webkit-line-clamp:unset;overflow:visible}
 .guest-reviews button{color:var(--ink);background:none;border:0}
 .guest-review-more{padding:6px 12px;font-size:10px;text-decoration:underline;text-underline-offset:4px}
@@ -20,5 +20,5 @@
 .guest-reviews-dots button:before{content:'';width:4px;height:4px;border-radius:50%;background:#c2bfb2}
 .guest-reviews-dots button[aria-current=true]:before{width:6px;height:6px;background:var(--olive)}
 .guest-reviews-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:600px){.guest-reviews{padding:24px 0 18px;margin:28px auto 24px}.guest-review{min-height:250px}.guest-review-text{font-size:25px;line-height:1.4;-webkit-line-clamp:5}.guest-reviews-bar{gap:4px}.guest-reviews-controls{gap:3px}.guest-reviews-dots button{width:20px}.guest-reviews-count{min-width:44px;font-size:8px}.guest-review-byline{font-size:9px}}
+@media(max-width:600px){.guest-reviews{padding:24px 0 18px;margin:28px auto 24px}.guest-review{min-height:250px}.guest-review-text{font-size:18px;line-height:1.65;-webkit-line-clamp:5}.guest-reviews-bar{gap:4px}.guest-reviews-controls{gap:3px}.guest-reviews-dots button{width:20px}.guest-reviews-count{min-width:44px;font-size:8px}.guest-review-byline{font-size:9px}}
 @media(max-width:360px){.guest-reviews-bar{display:grid;grid-template-columns:1fr auto;gap:4px}.guest-reviews-count{grid-column:1;grid-row:1}.guest-reviews-controls{grid-column:2;grid-row:1}.guest-reviews-dots{grid-column:1/-1;grid-row:2;justify-self:center}.guest-reviews-dots button{width:44px}}
