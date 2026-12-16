@@ -44,5 +44,5 @@ $('#login').onsubmit=e=>{e.preventDefault();key=$('input').value;$('input').valu
 $('#days').onchange=$('#area').onchange=$('#refresh').onclick=update;
 $('#exit').onclick=()=>location.reload();
 $('#demo').onclick=()=>{demo=true;update()};
-$('#login').hidden=!endpoint;$('#demo').hidden=false;
+$('#login').hidden=!endpoint;$('#demo').hidden=!!endpoint;
 status.textContent=endpoint?'Accedi al report privato.':'Raccolta non attiva. In attesa del collegamento all’archivio privato.';

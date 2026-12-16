@@ -7,6 +7,7 @@ export default {
  async fetch(r,env){
  const url=new URL(r.url),h={'Access-Control-Allow-Origin':site,'Access-Control-Allow-Headers':'Authorization','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Cache-Control':'no-store'};
  const reply=(status,data=null)=>new Response(data?JSON.stringify(data):null,{status,headers:{...h,'Content-Type':'application/json'}});
+ if(url.pathname==='/health'&&r.method==='GET'){await env.DB.prepare('SELECT id FROM views LIMIT 1').run();return reply(200,{database:true,configured:!!env.REPORT_KEY&&env.REPORT_KEY.length>=32})}
  if(r.headers.get('Origin')!==site)return reply(403);
  if(r.method==='OPTIONS')return reply(204);
  if(!env.REPORT_KEY||env.REPORT_KEY.length<32)return reply(503);
