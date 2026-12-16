@@ -35,14 +35,56 @@ async function update(){
  const id=++serial,n=Number($('#days').value),area=$('#area').value;
  if(demo)return render(sample(n,area));
  $('#panel').hidden=true;status.textContent='Caricamento…';
- try{const res=await fetch(endpoint+'/report?days='+n+'&area='+encodeURIComponent(area),{headers:{Authorization:'Bearer '+key},cache:'no-store'});
- if(!res.ok)throw Error(res.status===401?'Chiave non valida.':'Report non disponibile.');
+ try{const res=await fetch(endpoint+'/report?days='+n+'&area='+encodeURIComponent(area),{headers:{Authorization:key},cache:'no-store'});
+ if(res.status===401&&id===serial){
+ const saved=key.startsWith('Session ');
+ forget();key='';
+ throw Error(saved?'Sessione scaduta. Accedi di nuovo.':'Chiave non valida.');
+ }
+ if(!res.ok)throw Error('Report non disponibile.');
  const data=await res.json();if(id===serial)render(data)
  }catch(e){if(id===serial){status.textContent=e.message;$('#login').hidden=false}}
 }
-$('#login').onsubmit=e=>{e.preventDefault();key=$('input').value;$('input').value='';update()};
+const storageKey='53040.report.session';
+function forget(){try{localStorage.removeItem(storageKey)}catch{}}
+function savedSession(){try{return JSON.parse(localStorage.getItem(storageKey))}catch{return null}}
+$('#login').onsubmit=async e=>{
+ e.preventDefault();
+ const field=$('input[type=password]'),submit=$('#login button');
+ if(submit.disabled)return;
+ key='Bearer '+field.value;field.value='';submit.disabled=true;
+ try{
+ if($('#remember').checked){
+ status.textContent='Accesso in corso…';
+ const response=await fetch(endpoint+'/session',{method:'POST',headers:{Authorization:key},cache:'no-store'});
+ if(!response.ok)throw Error(response.status===401?'Chiave non valida.':'Accesso temporaneamente non disponibile.');
+ const session=await response.json();
+ if(!session.token||!session.expires)throw Error('Sessione non disponibile.');
+ key='Session '+session.token;
+ try{localStorage.setItem(storageKey,JSON.stringify(session))}catch{throw Error('Il browser blocca il salvataggio. Deseleziona Ricordami per accedere.')}
+ }
+ await update();
+ }catch(err){key='';status.textContent=err.message}
+ finally{submit.disabled=false}
+};
 $('#days').onchange=$('#area').onchange=$('#refresh').onclick=update;
-$('#exit').onclick=()=>location.reload();
+$('#exit').onclick=async()=>{
+ ++serial;$('#panel').hidden=true;$('#exit').hidden=true;
+ const auth=key;key='';forget();status.textContent='Uscita in corso…';
+ if(auth.startsWith('Session ')){
+ try{const r=await fetch(endpoint+'/logout',{method:'POST',headers:{Authorization:auth},keepalive:true});
+ if(!r.ok)throw Error()}catch{status.textContent='Accesso rimosso dal browser. Revoca sul server non confermata.';$('#login').hidden=false;return}
+ }
+ location.reload()
+};
+addEventListener('storage',e=>{if((e.key===storageKey||e.key===null)&&key.startsWith('Session '))location.reload()});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 $('#demo').onclick=()=>{demo=true;update()};
 $('#login').hidden=!endpoint;$('#demo').hidden=!!endpoint;
 status.textContent=endpoint?'Accedi al report privato.':'Raccolta non attiva. In attesa del collegamento all’archivio privato.';
+
+const saved=savedSession();
+if(endpoint&&saved?.token&&saved.expires>Date.now()){
+ key='Session '+saved.token;$('#login').hidden=true;update()
+}else if(saved)forget();
+setInterval(()=>{if(key.startsWith('Session ')&&!(savedSession()?.expires>Date.now()))location.reload()},30000);
