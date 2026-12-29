@@ -7,6 +7,7 @@ const hero = document.querySelector('.hero');
 const enter = document.querySelector('.enter');
 const finale = document.querySelector('.finale');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const touchTour = matchMedia('(pointer: coarse) and (max-width: 64rem)');
 const clips = ['approach', 'walk', 'so-chic'];
 const framesPerClip = 240;
 const timelineEnd = framesPerClip * clips.length - 1;
@@ -96,10 +97,17 @@ const towardBedroom = [[18, 18], [30, 31], [31, 38], [40, 53], [41, 68], [53, 82
   [54, 109], [66, 123], [92, 156], [239, 239]];
 const towardHall = [[18, 18], [31, 31], [32, 103], [66, 123], [92, 156], [239, 239]];
 
+// Keep the bathroom on both legs of the mobile route and give it more scroll space.
+const touchRoute = [[18, 18], [31, 31], [32, 38], [76, 68], [96, 82],
+  [97, 109], [125, 145], [239, 239]];
+const touchStops = [0, 80, 170, 290, 378, 452, 545, 610, 700, timelineEnd];
+
 function sourceFrame(index) {
   const local = index - 2 * framesPerClip;
   if (local <= 18) return index;
-  const route = direction > 0 ? towardBedroom : towardHall;
+  const route = touchTour.matches && !motion.matches
+    ? touchRoute
+    : direction > 0 ? towardBedroom : towardHall;
   const next = route.findIndex(([position]) => position >= local);
   const [start, first] = route[next - 1];
   const [end, last] = route[next];
@@ -123,12 +131,12 @@ function update(time) {
     direction = Math.sign(target - previousTarget);
   }
   const distance = Math.abs(target - (playhead ?? target));
-  const jumped = previousTarget !== undefined && Math.abs(target - previousTarget) > framesPerClip * .55;
+  const jumped = !touchTour.matches && previousTarget !== undefined && Math.abs(target - previousTarget) > framesPerClip * .55;
   previousTarget = target;
   if (playhead === undefined || motion.matches || jumped || distance < .12) {
     playhead = target;
   } else {
-    const response = 42 + Math.min(distance, 42);
+    const response = touchTour.matches ? 30 : 42 + Math.min(distance, 42);
     const step = distance * (1 - Math.exp(-elapsed / response));
     playhead += Math.sign(target - playhead) * Math.min(step, elapsed * .34);
   }
@@ -206,6 +214,38 @@ function showCaptions(items) {
     return { element, ...cue };
   });
 }
+
+let swipeStart;
+stage.addEventListener('touchstart', event => {
+  swipeStart = touchTour.matches && !motion.matches && event.touches.length === 1
+    ? event.touches[0] : undefined;
+}, { passive: true });
+
+stage.addEventListener('touchcancel', () => { swipeStart = undefined; }, { passive: true });
+
+stage.addEventListener('touchend', event => {
+  const start = swipeStart;
+  swipeStart = undefined;
+  if (!start || event.touches.length) return;
+  const end = event.changedTouches[0];
+  const delta = start.clientY - end.clientY;
+  if (Math.abs(delta) < Math.max(24, Math.abs(start.clientX - end.clientX))) return;
+  if (lenis?.isLocked) return;
+
+  // A swipe advances to the next room instead of coasting across several.
+  const position = clamp(-tour.getBoundingClientRect().top / span) * timelineEnd;
+  const stop = delta > 0
+    ? touchStops.find(frame => frame > position + 3) ?? timelineEnd
+    : touchStops.findLast(frame => frame < position - 3) ?? 0;
+  const y = stop === timelineEnd
+    ? tour.getBoundingClientRect().bottom + scrollY
+    : tour.getBoundingClientRect().top + scrollY + span * stop / timelineEnd;
+  if (lenis) {
+    lenis.scrollTo(y, { duration: .6, lock: true });
+  } else {
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}, { passive: true });
 
 function syncMotion() {
   lenis?.destroy();

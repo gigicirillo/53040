@@ -474,3 +474,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   }
   #soggiorno > img { order: 0; }
 }
+
+/* Stop native touch inertia only over the cinematic stage. */
+@media (pointer: coarse) and (max-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .stage { touch-action: pan-x pinch-zoom; }
+}
